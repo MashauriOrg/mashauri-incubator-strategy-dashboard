@@ -11,6 +11,12 @@ Interactive strategy dashboard for Mashauri's entrepreneurial-education programs
 
 All scores are illustrative defaults; replace them with real program data.
 
+## Current version and the WhatsApp course
+
+- `incubator_strategy_dashboard.html` is the current single-file version of the dashboard, used in the free 7-day WhatsApp course and served at templates.mashauri.org/incubator_strategy_dashboard.html. It opens on a given course day with `?day=N` and saves answers in the browser.
+- `index.html`, `script.js` and `style.css` are the original first draft of the dashboard (September 2026), kept for reference.
+- The [whatsapp-course](whatsapp-course/) folder holds the sign-up page, the Google Sheet script that runs the course, the course messages and the operating manual.
+
 ## Running locally
 
 Static site, no build step. Open `index.html` in a browser, or serve the folder:

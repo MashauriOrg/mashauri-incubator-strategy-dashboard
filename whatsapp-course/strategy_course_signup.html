@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TQV6TN2');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your Strategy Dashboard: free 7-day course | Mashauri</title>
+<meta name="description" content="Build Your Strategy Dashboard: the free 7-day course for incubator managers, on WhatsApp.">
+<link rel="icon" href="https://www.mashauri.org/wp-content/uploads/2026/02/Mashauri-square-logo-small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --m-red:#cd1d31; --m-red-deep:#a8121f; --m-red-wash:#fde8eb;
+  --m-ink:#0e0e10; --m-charcoal:#1a1a1d; --m-slate:#3a3a40; --m-steel:#6b6b73;
+  --m-pebble:#b8b8be; --m-mist:#e5e5e9; --m-fog:#f1f1f4; --m-paper:#fafafa; --m-white:#ffffff;
+  --display:"Inter Tight","Inter","Helvetica Neue",Arial,sans-serif;
+  --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,monospace;
+}
+* { box-sizing:border-box; }
+html, body { margin:0; padding:0; background:var(--m-paper); }
+body { font-family:var(--sans); font-size:16px; line-height:1.55; color:var(--m-slate); -webkit-text-size-adjust:100%; }
+.wrap { max-width:560px; margin:0 auto; padding:0 16px; }
+a { color:var(--m-red); }
+:focus-visible { outline:2px solid var(--m-red); outline-offset:2px; }
+
+.head { background:var(--m-white); border-bottom:1px solid var(--m-mist); }
+.head .wrap { display:flex; align-items:center; justify-content:space-between; min-height:60px; gap:12px; }
+.brand { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.brand img { display:block; border-radius:4px; }
+.brand span { font-family:var(--display); font-weight:800; font-size:20px; color:var(--m-ink); }
+.head a.site { font-size:14px; font-weight:600; text-underline-offset:3px; padding:10px 0; }
+
+.hero { background:var(--m-charcoal); color:var(--m-pebble); padding:32px 0 28px; position:relative; overflow:hidden; }
+.chev { position:absolute; top:0; left:0; width:0; height:0; border-top:48px solid var(--m-red); border-right:48px solid transparent; }
+.pill { display:inline-block; font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; background:var(--m-red); color:var(--m-white); border-radius:999px; padding:4px 12px; margin-bottom:14px; }
+h1 { font-family:var(--display); font-weight:800; font-size:32px; line-height:1.1; letter-spacing:-.02em; color:var(--m-white); margin:0 0 12px; text-wrap:balance; }
+.hero p { margin:0; color:var(--m-pebble); max-width:48ch; }
+.facts { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+.facts span { font-size:14px; color:var(--m-white); border:1px solid #3a3a40; border-radius:999px; padding:4px 12px; }
+
+main { padding:24px 0 40px; }
+.card { background:var(--m-white); border:1px solid var(--m-mist); border-radius:12px; padding:24px 20px; }
+label.lab { display:block; font-weight:600; color:var(--m-ink); margin:0 0 6px; }
+.field { margin-bottom:18px; }
+.hint { font-size:14px; color:var(--m-steel); margin:6px 0 0; }
+input[type=text], input[type=email], input[type=tel] {
+  width:100%; font:inherit; font-size:17px; color:var(--m-ink); background:var(--m-white);
+  border:1px solid var(--m-pebble); border-radius:8px; padding:12px 14px; min-height:50px; margin:0;
+}
+input:focus { border-color:var(--m-red); outline:none; box-shadow:0 0 0 3px var(--m-red-wash); }
+input[aria-invalid=true] { border-color:var(--m-red); }
+.err { display:none; font-size:14px; color:var(--m-red); margin:6px 0 0; }
+.field.bad .err { display:block; }
+.phone { display:flex; gap:8px; }
+.phone select { flex:0 0 auto; width:128px; font:inherit; font-size:16px; color:var(--m-ink); background:var(--m-white); border:1px solid var(--m-pebble); border-radius:8px; padding:0 8px; min-height:50px; }
+.phone select:focus { border-color:var(--m-red); outline:none; box-shadow:0 0 0 3px var(--m-red-wash); }
+.phone input { flex:1 1 auto; min-width:0; }
+.field.bad .phone select.need { border-color:var(--m-red); }
+#wa-hint.ok { color:var(--m-ink); font-weight:500; }
+.consent { display:flex; gap:12px; align-items:flex-start; background:var(--m-fog); border-radius:8px; padding:14px; margin:4px 0 20px; cursor:pointer; }
+.consent input { width:22px; height:22px; margin:1px 0 0; accent-color:var(--m-red); flex:0 0 auto; }
+.consent span { font-size:15px; color:var(--m-slate); }
+.consent.bad { outline:2px solid var(--m-red); }
+.hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+button.go, a.go {
+  display:flex; align-items:center; justify-content:center; width:100%; min-height:54px; border-radius:10px;
+  font:600 18px var(--sans); background:var(--m-red); color:var(--m-white); border:0; cursor:pointer; text-decoration:none;
+}
+button.go:hover, a.go:hover { background:var(--m-red-deep); }
+button.go[disabled] { opacity:.7; cursor:wait; }
+.small { font-size:14px; color:var(--m-steel); margin:14px 0 0; text-align:center; }
+.status { display:none; font-size:15px; color:var(--m-red); background:var(--m-red-wash); border-radius:8px; padding:12px 14px; margin:0 0 16px; }
+.done { display:none; text-align:center; }
+.done h2 { font-family:var(--display); font-weight:800; font-size:26px; color:var(--m-ink); margin:4px 0 8px; }
+.done p { margin:0 0 20px; }
+.tick { width:56px; height:56px; border-radius:50%; background:var(--m-red); color:var(--m-white); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; }
+
+.foot { background:var(--m-charcoal); color:var(--m-pebble); padding:28px 0; position:relative; }
+.foot::after { content:""; position:absolute; bottom:0; right:0; width:0; height:0; border-bottom:36px solid var(--m-red); border-left:36px solid transparent; }
+.foot .row { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.foot img { display:block; border-radius:4px; background:var(--m-white); }
+.foot strong { display:block; font-family:var(--display); color:var(--m-white); font-size:18px; }
+.foot span { font-size:14px; }
+.foot a { color:var(--m-white); font-size:15px; text-underline-offset:3px; }
+.foot p { margin:8px 0 0; font-size:14px; }
+@media (min-width:600px) { h1 { font-size:40px; } .card { padding:32px 28px; } }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQV6TN2"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="head">
+  <div class="wrap">
+    <a class="brand" href="https://mashauri.org" aria-label="Mashauri home">
+      <img src="https://www.mashauri.org/wp-content/uploads/2026/02/Mashauri-square-logo-small.png" alt="" width="36" height="36" onerror="this.style.display='none'">
+      <span>Mashauri</span>
+    </a>
+    <a class="site" href="https://mashauri.org">mashauri.org</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="chev" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="pill">Free &middot; 7 days &middot; on WhatsApp</span>
+    <h1>Build Your Strategy Dashboard</h1>
+    <p>One short task a day for incubator managers. By day 7 you have your incubator on one page, and know what to fix first.</p>
+    <div class="facts"><span id="start-fact">A new group starts every second Monday</span><span>10&ndash;15 minutes a day</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="card">
+      <form id="f" novalidate>
+        <div class="status" id="status" role="alert"></div>
+        <div class="field" id="f-name">
+          <label class="lab" for="name">Your name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+          <p class="err">Please add your name.</p>
+        </div>
+        <div class="field" id="f-email">
+          <label class="lab" for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+          <p class="err">Please check your email address.</p>
+        </div>
+        <div class="field" id="f-inst">
+          <label class="lab" for="institution">Institution or organisation</label>
+          <input type="text" id="institution" name="institution" autocomplete="organization" required>
+          <p class="err">Please add your institution or organisation.</p>
+        </div>
+        <div class="field" id="f-wa">
+          <label class="lab" for="whatsapp">WhatsApp number</label>
+          <div class="phone">
+            <select id="cc" aria-label="Country code"><option value="">Country</option></select>
+            <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel-national" inputmode="tel" placeholder="82 123 4567" required>
+          </div>
+          <p class="hint" id="wa-hint">Choose your country, then type your number.</p>
+          <p class="err" id="wa-err">Please check your WhatsApp number.</p>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="consent" id="f-consent">
+          <input type="checkbox" id="consent" name="consent" value="yes" required>
+          <span>Add me to the course WhatsApp group and email me about the course. I can leave at any time.</span>
+        </label>
+        <button class="go" type="submit" id="submit">Join the course</button>
+        <p class="small">We use your details only for this course and Mashauri programmes. We never share them.</p>
+      </form>
+
+      <div class="done" id="done" aria-live="polite">
+        <div class="tick" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 id="done-title">You're in. One last tap.</h2>
+        <p id="done-msg">Join the WhatsApp group now. The course starts on <strong id="done-start">the next start Monday</strong>.</p>
+        <a class="go" id="join" href="#">Join the WhatsApp group</a>
+        <p class="small" id="done-small">If WhatsApp does not open, come back and tap the button again.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="row">
+      <img src="https://www.mashauri.org/wp-content/uploads/2026/02/Mashauri-square-logo-small.png" alt="Mashauri" width="40" height="40" onerror="this.style.display='none'">
+      <div><strong>Mashauri</strong><span>Incubator Managers Development Programme</span></div>
+    </div>
+    <a href="https://mashauri.org">mashauri.org</a> &middot; <a href="mailto:imdp@mashauri.org">imdp@mashauri.org</a>
+    <p>&copy; 2026 Mashauri. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxMlVhhDh-oZWihXzBkkwzKiA5aLgcgHKmrEc7EeFDvohOOTpJzrAJNXJelU5xFuNmuJA/exec";
+  /* Fallback only: the real start date and group link come from the Cohorts tab in the sheet.
+     Used only if the sheet cannot be reached. Update it when a new group opens. */
+  var GROUP_URL = "https://chat.whatsapp.com/IPNFWd9gEdM7pbuiOWEy6D";
+  var noCohort = false;
+
+  /* Where this person came from: the ?src= tag on the link (e.g. ?src=email). */
+  var SRC = "";
+  try { SRC = (new URLSearchParams(location.search).get("src") || "").toLowerCase().replace(/[^a-z0-9\-]/g, "").slice(0, 40); } catch (e) {}
+
+  /* Ask the sheet which cohort is open, and show its start date and group link. */
+  fetch(SCRIPT_URL + "?action=cohort")
+    .then(function (r) { return r.json(); })
+    .then(function (c) {
+      if (c && c.ok && c.groupUrl) {
+        GROUP_URL = c.groupUrl;
+        document.getElementById("join").setAttribute("href", GROUP_URL);
+        document.getElementById("start-fact").textContent = "Starts " + c.startLabel;
+        document.getElementById("done-start").textContent = c.startLabel;
+      } else if (c && c.ok === false) {
+        noCohort = true;
+        document.getElementById("start-fact").textContent = "Next start date coming soon";
+      }
+    })
+    .catch(function () { /* keep the fallback values */ });
+
+  var f = document.getElementById("f");
+  function $(id) { return document.getElementById(id); }
+  var btn = document.getElementById("submit");
+  var status = document.getElementById("status");
+  document.getElementById("join").setAttribute("href", GROUP_URL);
+
+  /* ---- WhatsApp number: country list and tidy-up ---- */
+  var CODES = {"US":1,"AG":1,"AI":1,"AS":1,"BB":1,"BM":1,"BS":1,"CA":1,"DM":1,"DO":1,"GD":1,"GU":1,"JM":1,"KN":1,"KY":1,"LC":1,"MP":1,"MS":1,"PR":1,"SX":1,"TC":1,"TT":1,"VC":1,"VG":1,"VI":1,"RU":7,"KZ":7,"EG":20,"ZA":27,"GR":30,"NL":31,"BE":32,"FR":33,"ES":34,"HU":36,"IT":39,"VA":39,"RO":40,"CH":41,"AT":43,"GB":44,"GG":44,"IM":44,"JE":44,"DK":45,"SE":46,"NO":47,"SJ":47,"PL":48,"DE":49,"PE":51,"MX":52,"CU":53,"AR":54,"BR":55,"CL":56,"CO":57,"VE":58,"MY":60,"AU":61,"CC":61,"CX":61,"ID":62,"PH":63,"NZ":64,"SG":65,"TH":66,"JP":81,"KR":82,"VN":84,"CN":86,"TR":90,"IN":91,"PK":92,"AF":93,"LK":94,"MM":95,"IR":98,"SS":211,"MA":212,"EH":212,"DZ":213,"TN":216,"LY":218,"GM":220,"SN":221,"MR":222,"ML":223,"GN":224,"CI":225,"BF":226,"NE":227,"TG":228,"BJ":229,"MU":230,"LR":231,"SL":232,"GH":233,"NG":234,"TD":235,"CF":236,"CM":237,"CV":238,"ST":239,"GQ":240,"GA":241,"CG":242,"CD":243,"AO":244,"GW":245,"IO":246,"AC":247,"SC":248,"SD":249,"RW":250,"ET":251,"SO":252,"DJ":253,"KE":254,"TZ":255,"UG":256,"BI":257,"MZ":258,"ZM":260,"MG":261,"RE":262,"YT":262,"ZW":263,"NA":264,"MW":265,"LS":266,"BW":267,"SZ":268,"KM":269,"SH":290,"TA":290,"ER":291,"AW":297,"FO":298,"GL":299,"GI":350,"PT":351,"LU":352,"IE":353,"IS":354,"AL":355,"MT":356,"CY":357,"FI":358,"AX":358,"BG":359,"LT":370,"LV":371,"EE":372,"MD":373,"AM":374,"BY":375,"AD":376,"MC":377,"SM":378,"UA":380,"RS":381,"ME":382,"XK":383,"HR":385,"SI":386,"BA":387,"MK":389,"CZ":420,"SK":421,"LI":423,"FK":500,"BZ":501,"GT":502,"SV":503,"HN":504,"NI":505,"CR":506,"PA":507,"PM":508,"HT":509,"GP":590,"BL":590,"MF":590,"BO":591,"GY":592,"EC":593,"GF":594,"PY":595,"MQ":596,"SR":597,"UY":598,"CW":599,"BQ":599,"TL":670,"NF":672,"BN":673,"NR":674,"PG":675,"TO":676,"SB":677,"VU":678,"FJ":679,"PW":680,"WF":681,"CK":682,"NU":683,"WS":685,"KI":686,"NC":687,"TV":688,"PF":689,"TK":690,"FM":691,"MH":692,"KP":850,"HK":852,"MO":853,"KH":855,"LA":856,"BD":880,"TW":886,"MV":960,"LB":961,"JO":962,"SY":963,"IQ":964,"KW":965,"SA":966,"YE":967,"OM":968,"PS":970,"AE":971,"IL":972,"BH":973,"QA":974,"BT":975,"MN":976,"NP":977,"TJ":992,"TM":993,"AZ":994,"GE":995,"KG":996,"UZ":998};
+  var TOP = ["ZA", "GB", "ES", "ID", "IN", "US"];
+  var names = null;
+  try { names = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) {}
+  function nm(r) { try { return (names && names.of(r)) || r; } catch (e) { return r; } }
+  var sel = $("cc");
+  function opt(r) { var o = document.createElement("option"); o.value = r; o.textContent = nm(r) + " (+" + CODES[r] + ")"; return o; }
+  TOP.forEach(function (r) { sel.appendChild(opt(r)); });
+  var sep = document.createElement("option"); sep.disabled = true; sep.textContent = "\u2500\u2500\u2500\u2500\u2500\u2500"; sel.appendChild(sep);
+  Object.keys(CODES).sort(function (a, b) { return nm(a).localeCompare(nm(b)); }).forEach(function (r) { sel.appendChild(opt(r)); });
+  /* Pre-select the country from the phone's language setting (e.g. en-ZA). Not US: many phones
+     everywhere are set to en-US, which would silently give the wrong country code. */
+  try { var guess = ((navigator.language || "").split("-")[1] || "").toUpperCase(); if (guess && guess !== "US" && CODES[guess]) sel.value = guess; } catch (e) {}
+
+  /* Returns the number in full international form (+27821234567), or "" if it cannot be worked out. */
+  function fullNumber() {
+    var raw = $("whatsapp").value.trim();
+    if (/[^0-9 ()\-+.]/.test(raw)) return "";
+    var d = raw.replace(/[^0-9+]/g, "");
+    if (d.indexOf("+") > 0) return "";
+    var out;
+    if (d.charAt(0) === "+") out = d.slice(1);                     /* typed +27... : use as is */
+    else if (d.slice(0, 2) === "00") out = d.slice(2);             /* typed 0027... */
+    else {
+      var code = sel.value ? String(CODES[sel.value]) : "";
+      if (!code) return "";
+      if (d.slice(0, code.length) === code && d.length - code.length >= 8) out = d;  /* typed 27 82... without + */
+      else out = code + d.replace(/^0+/, "");                      /* typed 082...: drop the leading 0 */
+    }
+    return (out.length >= 8 && out.length <= 15) ? "+" + out : "";
+  }
+  function showNumber() {
+    var n = fullNumber(), h = $("wa-hint");
+    if (n) { h.textContent = "Your WhatsApp number: " + n; h.classList.add("ok"); }
+    else { h.textContent = "Choose your country, then type your number."; h.classList.remove("ok"); }
+  }
+  $("whatsapp").addEventListener("input", showNumber);
+  sel.addEventListener("change", function () { showNumber(); if ($("f-wa").classList.contains("bad")) valid(); });
+
+  function mark(id, bad) {
+    var el = document.getElementById(id);
+    el.classList.toggle("bad", bad);
+    var inp = el.querySelector("input");
+    if (inp && inp.type !== "checkbox") inp.setAttribute("aria-invalid", bad ? "true" : "false");
+    return !bad;
+  }
+  function digits(s) { return (s.match(/[0-9]/g) || []).length; }
+
+  function valid() {
+    var name = $("name").value.trim(), email = $("email").value.trim(), inst = $("institution").value.trim();
+    var ok = true;
+    ok = mark("f-name", name.length < 2) && ok;
+    ok = mark("f-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+    ok = mark("f-inst", inst.length < 2) && ok;
+    var waRaw = $("whatsapp").value.trim().replace(/[^0-9+]/g, "");
+    var needCountry = waRaw && waRaw.charAt(0) !== "+" && waRaw.slice(0, 2) !== "00" && !sel.value;
+    sel.classList.toggle("need", !!needCountry);
+    $("wa-err").textContent = needCountry ? "Please choose your country." : "Please check your WhatsApp number.";
+    ok = mark("f-wa", !fullNumber()) && ok;
+    ok = mark("f-consent", !$("consent").checked) && ok;
+    return ok;
+  }
+
+  ["name", "email", "institution", "whatsapp"].forEach(function (k) {
+    $(k).addEventListener("input", function () { var p = $(k).closest(".field"); if (p.classList.contains("bad")) valid(); });
+  });
+  $("consent").addEventListener("change", function () { if ($("consent").checked) mark("f-consent", false); });
+
+  function showDone() {
+    f.style.display = "none";
+    document.getElementById("done").style.display = "block";
+    window.scrollTo(0, 0);
+    if (noCohort) {
+      document.getElementById("done-title").textContent = "You're in.";
+      document.getElementById("done-msg").textContent = "We will email you the start date and the WhatsApp group link for the next run of the course.";
+      document.getElementById("join").style.display = "none";
+      document.getElementById("done-small").style.display = "none";
+      return;
+    }
+    setTimeout(function () { window.location.href = GROUP_URL; }, 1800);
+  }
+
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    status.style.display = "none";
+    if (!valid()) { var first = f.querySelector(".bad input, .bad"); if (first && first.focus) first.focus(); return; }
+    if ($("website").value) { showDone(); return; }
+    btn.disabled = true; btn.textContent = "Saving\u2026";
+    var body = new URLSearchParams({
+      name: $("name").value.trim(),
+      email: $("email").value.trim(),
+      institution: $("institution").value.trim(),
+      whatsapp: fullNumber(),
+      consent: "yes",
+      src: SRC,
+      page: location.href
+    });
+    fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: body })
+      .then(function () { showDone(); })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "Try again";
+        status.innerHTML = "We could not save your details. Please check your connection and try again, or <a href=\"" + GROUP_URL + "\">join the group directly</a>.";
+        status.style.display = "block";
+      });
+  });
+})();
+</script>
+</body>
+</html>
