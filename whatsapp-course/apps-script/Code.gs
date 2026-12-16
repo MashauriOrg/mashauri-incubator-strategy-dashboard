@@ -130,6 +130,10 @@ function setup() {
     lg.setFrozenRows(1);
   }
 
+  if (m.getLastRow() < 2) {
+    SpreadsheetApp.getActiveSpreadsheet().toast('The Messages tab is empty. Paste in the course messages ' +
+      '(see course-messages.md) before the next run starts.', 'Course', 15);
+  }
   secret_(); // creates the private key used in the "Mark as posted" links
   installTimers();
   SpreadsheetApp.getActiveSpreadsheet().toast('Setup finished. Timers installed.', 'Course', 8);
@@ -253,7 +257,8 @@ function morningRun() {
   // Build the "Course today" email: postings, plus people not yet confirmed in a group.
   var posts = livePostsFor_(today, cohorts, sh);
   var unconfirmed = unconfirmedPeople_(sh, cohorts, today);
-  if (!posts.length && !unconfirmed.length) return;
+  var missing = missingMessageDays_(today, cohorts, sh);
+  if (!posts.length && !unconfirmed.length && !missing.length) return;
 
   var subject = posts.length
     ? 'Course today: ' + posts.map(function (x) { return x.groupName + ', Day ' + x.day; }).join(' + ')
@@ -263,9 +268,24 @@ function morningRun() {
     html += '<p><a href="' + postingPageUrl_() + '" style="' + btn_('#c8102e') + '">Open the posting page (with Copy buttons)</a></p>';
     posts.forEach(function (x) { html += postHtml_(x, today); });
   }
+  if (missing.length) {
+    if (!posts.length) subject = 'Course: no message in the Messages tab for today';
+    html += '<p style="color:#c8102e"><b>No message found in the Messages tab for:</b> ' + esc_(missing.join(', ')) +
+      '. Add the day\'s text to the Messages tab, then use Course > Send today\'s \'Course today\' email now.</p>';
+  }
   if (unconfirmed.length) html += unconfirmedHtml_(unconfirmed);
   html += '</div>';
   MailApp.sendEmail({ to: TEAM_EMAILS.join(','), subject: subject, htmlBody: html, name: 'Course assistant' });
+}
+
+/** Live groups that have a course day today but no text for it in the Messages tab. */
+function missingMessageDays_(today, cohorts, sh) {
+  var counts = cohortCounts_(sh), msgs = messagesByDay_(), out = [];
+  cohorts.forEach(function (c) {
+    var day = DAY_BY_OFFSET[String(dayDiff_(ymd_(c.start), today))];
+    if (day !== undefined && day !== 8 && counts[c.name] && !msgs[day]) out.push((c.groupName || c.name) + ', Day ' + day);
+  });
+  return out;
 }
 
 /** About 10:00: chase weekday postings that are not marked as posted. */
@@ -350,8 +370,10 @@ function catchUpWelcomes_(sh) {
         sendWelcome_({ name: r[1], email: email }, waiting ? null : cohortByName_(r[COL['Cohort'] - 1]));
         sh.getRange(i + 2, COL['Welcome email']).setValue(welcomeNote_(waiting ? null : cohortByName_(r[COL['Cohort'] - 1])));
       } else if (waiting && note.indexOf('Waiting') === 0 && open) {   // a run has opened for them
-        sh.getRange(i + 2, COL['Cohort']).setValue(open.name);
+        // Send first: the row only moves to the new run once the email has gone,
+        // so a failed send is tried again the next morning.
         sendWelcome_({ name: r[1], email: email }, open);
+        sh.getRange(i + 2, COL['Cohort']).setValue(open.name);
         sh.getRange(i + 2, COL['Welcome email']).setValue(welcomeNote_(open));
       }
     } catch (err) { console.error('Welcome catch-up failed for row ' + (i + 2) + ': ' + err); }

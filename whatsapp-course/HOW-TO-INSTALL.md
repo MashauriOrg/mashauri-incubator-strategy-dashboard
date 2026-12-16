@@ -8,7 +8,8 @@ File to paste: `signup_sheet_script_v3.gs` (in this folder).
 4. In the function menu at the top, choose `setup` and press Run. Google asks for permission to send email and run timers. Allow it.
 5. Deploy > Manage deployments > pencil icon > Version: New version > Deploy. The web address stays the same, so the sign-up page does not change.
 6. In Zapier, switch off the Zap that emails new sign-ups, so that nobody gets two welcome emails.
-7. Reload the sheet. A new "Course" menu appears. Choose "Send me a test welcome email" to see what new sign-ups receive.
+7. Check that the Messages tab has the course messages in it (Day 0 to Day 8). On a fresh sheet it starts empty: paste them in from `course-messages.md`, one row per message. If a course day has no message, the morning email says so.
+8. Reload the sheet. A new "Course" menu appears. Choose "Send me a test welcome email" to see what new sign-ups receive.
 
 ## What happens from then on
 
