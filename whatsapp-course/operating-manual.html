@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating manual: WhatsApp Strategy Dashboard course | Mashauri</title>
+<link rel="icon" href="https://www.mashauri.org/wp-content/uploads/2026/02/Mashauri-square-logo-small.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root { --m-red:#cd1d31; --m-red-wash:#fde8eb; --m-ink:#0e0e10; --m-charcoal:#1a1a1d; --m-slate:#3a3a40; --m-steel:#6b6b73; --m-pebble:#b8b8be; --m-mist:#e5e5e9; --m-fog:#f1f1f4; --m-paper:#fafafa;
+  --sans:"Inter",system-ui,sans-serif; --display:"Inter Tight","Inter",sans-serif; --mono:"JetBrains Mono",monospace; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--m-paper); font-family:var(--sans); font-size:16px; line-height:1.6; color:var(--m-slate); }
+.hero { background:var(--m-charcoal); color:var(--m-pebble); padding:36px 0 30px; position:relative; }
+.hero::before { content:""; position:absolute; top:0; left:0; border-top:48px solid var(--m-red); border-right:48px solid transparent; }
+.wrap { max-width:860px; margin:0 auto; padding:0 24px; }
+.brand { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.brand img { width:32px; height:32px; }
+.brand span { font-family:var(--display); font-weight:800; font-size:18px; color:#fff; }
+.pill { display:inline-block; font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; background:var(--m-red); color:#fff; border-radius:999px; padding:4px 12px; margin-bottom:12px; }
+h1 { font-family:var(--display); font-weight:800; font-size:34px; line-height:1.1; color:#fff; margin:0 0 10px; }
+.meta { font-size:14px; }
+nav.toc { background:#fff; border:1px solid var(--m-mist); border-radius:10px; padding:16px 22px; margin:28px 0; }
+nav.toc strong { font-family:var(--display); color:var(--m-ink); }
+nav.toc ol { margin:8px 0 0; padding-left:20px; }
+h2 { font-family:var(--display); font-weight:800; font-size:24px; color:var(--m-ink); margin:44px 0 12px; padding-top:12px; border-top:3px solid var(--m-red); }
+h3 { font-family:var(--display); font-weight:700; font-size:18px; color:var(--m-ink); margin:28px 0 8px; }
+a { color:var(--m-red); }
+table { width:100%; border-collapse:collapse; background:#fff; margin:14px 0; font-size:15px; }
+th { background:var(--m-charcoal); color:#fff; text-align:left; padding:10px 12px; font-weight:600; }
+td { border-bottom:1px solid var(--m-mist); padding:10px 12px; vertical-align:top; }
+tr:nth-child(even) td { background:var(--m-fog); }
+code { font-family:var(--mono); font-size:13px; background:var(--m-red-wash); padding:1px 5px; border-radius:4px; }
+li { margin:4px 0; }
+footer { margin:56px 0 40px; padding-top:16px; border-top:1px solid var(--m-mist); font-size:13px; color:var(--m-steel); }
+@media print { .hero { background:#fff; color:#333; } h1,.brand span { color:#000; } nav.toc { display:none; } h2 { break-after:avoid; } tr { break-inside:avoid; } }
+@media (max-width:640px) { h1 { font-size:26px; } table { font-size:13px; } th,td { padding:8px; } }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="brand"><img src="https://www.mashauri.org/wp-content/uploads/2026/02/Mashauri-square-logo-small.png" alt=""><span>Mashauri</span></div>
+<span class="pill">Operating manual</span>
+<h1>WhatsApp Strategy Dashboard course</h1>
+<div class="meta">IMDP &middot; Owner: Simon Gifford &middot; Last updated 16 December 2026</div>
+</div></header>
+<main class="wrap">
+<nav class="toc"><strong>Contents</strong><ol><li><a href="#purpose-and-overview">Purpose and overview</a></li><li><a href="#where-everything-lives">Where everything lives</a></li><li><a href="#routine-tasks">Routine tasks</a></li><li><a href="#what-the-system-does-automatically">What the system does automatically</a></li><li><a href="#changing-messages-and-settings">Changing messages and settings</a></li><li><a href="#troubleshooting-and-one-off-setup">Troubleshooting and one-off setup</a></li></ol></nav>
+<h2 id="purpose-and-overview">Purpose and overview</h2>
+<p>The Strategy Dashboard course is a free 7-day course on WhatsApp for incubator managers. It is a short taste of the Incubator Managers Development Programme (IMDP), and leads into the paid Module 1 certificate.</p>
+<p>A Google Sheet and its script run almost all of the course. They record sign-ups, send emails to participants, and tell the team each morning what to post and in which group. The one thing a person must still do is post each day's message into the WhatsApp group, because WhatsApp does not let software post into groups of this kind.</p>
+<p><strong>How a run works</strong></p>
+<ol>
+<li>A person signs up on the sign-up page and is put into the next open run (a "cohort").</li>
+<li>They get a welcome email with their start date and a button to join that run's WhatsApp group.</li>
+<li>On the Friday before the start, anyone not yet marked as in the group gets a reminder email.</li>
+<li>On the Sunday evening before the start, the team posts the Day 0 welcome in the group.</li>
+<li>Days 1 to 5 are posted Monday to Friday, and Days 6 and 7 on the following Monday and Tuesday, at about 08:00. An optional Day 8 follow-up can go on the Wednesday.</li>
+<li>Each run uses its own WhatsApp group. Two runs can be live at the same time, so always check the group name before posting.</li>
+</ol>
+<h2 id="where-everything-lives">Where everything lives</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sign-up page</td>
+<td>tools.mashauri.org/strategy_course_signup.html</td>
+<td>The form people fill in. Add <code>?src=tag</code> to a link to record where people came from.</td>
+</tr>
+<tr>
+<td>Sign-up sheet</td>
+<td>Google Drive: IMDP / 05 Marketing &amp; Sales - Evergreen / WhataApp Course 1 / WhatsApp registration, sheet "Strategy Dashboard Course - Sign-ups"</td>
+<td>Holds everything below, and the script that runs the course.</td>
+</tr>
+<tr>
+<td>Sign-ups tab</td>
+<td>In the sheet</td>
+<td>One row per person: name, email, WhatsApp number, source, cohort, On course, Status, and when emails were sent.</td>
+</tr>
+<tr>
+<td>Cohorts tab</td>
+<td>In the sheet</td>
+<td>One row per run: name, start date, last sign-up date, WhatsApp group link, group name.</td>
+</tr>
+<tr>
+<td>Messages tab</td>
+<td>In the sheet</td>
+<td>The master copy of the course messages, Day 0 to Day 8, with voice note points.</td>
+</tr>
+<tr>
+<td>Posting log tab</td>
+<td>In the sheet</td>
+<td>A record of each day's message being marked as posted, and of reminders sent.</td>
+</tr>
+<tr>
+<td>Script</td>
+<td>In the sheet: Extensions &gt; Apps Script</td>
+<td>Sends the emails and works out what is due each day.</td>
+</tr>
+<tr>
+<td>Course menu</td>
+<td>In the sheet's menu bar</td>
+<td>Shortcuts: today's posting page, send today's email now, send a test welcome email, repair the timers.</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>templates.mashauri.org/incubator_strategy_dashboard.html</td>
+<td>The tool participants fill in during the week. Each day's message links to it with ?day=N.</td>
+</tr>
+</tbody>
+</table>
+<p>The sheet is set to Madrid time, so all times in this manual are Madrid time. Participants in South Africa are one hour ahead.</p>
+<h2 id="routine-tasks">Routine tasks</h2>
+<h3>Each course day: post the message (5 minutes)</h3>
+<p>At about 07:00 an email called "Course today" arrives. It has one box for each WhatsApp group that has a message due.</p>
+<ol>
+<li>On your phone, open the email, or press <strong>Open the posting page</strong>, which has Copy buttons.</li>
+<li>Read the group name at the top of the box. Post only in that group.</li>
+<li>Press <strong>Open this group in WhatsApp</strong>.</li>
+<li>Copy the message and paste it into the group. Keep the asterisks: WhatsApp shows text between them in bold.</li>
+<li>Record and send the voice note, using the voice note points under the message.</li>
+<li>If the day has a second message (Day 7), post it after the voice note.</li>
+<li>Press <strong>Mark as posted</strong>.</li>
+</ol>
+<p>If two groups are live on the same day, there are two boxes. Repeat the steps for each box, checking the group name each time.</p>
+<p>If nothing is marked as posted by 10:00 (21:00 for the Sunday Day 0 welcome), a reminder goes to the team and the backup person. If it was posted but not marked, press Mark as posted so the record is right.</p>
+<h3>When the email lists people to check (2 minutes)</h3>
+<p>The Course today email lists anyone in a run that starts within 7 days, or is running, who has nothing in the On course column.</p>
+<ol>
+<li>Open the group in WhatsApp and look at its member list.</li>
+<li>If the person is there, type <strong>AT</strong> (joined themselves) or <strong>MAN</strong> (added by us) in their On course cell.</li>
+<li>If they are not there, add them, or send them the group link on WhatsApp.</li>
+<li>If someone leaves, type <strong>Left</strong> in their Status cell. They then stop receiving emails and are not counted.</li>
+</ol>
+<h3>Each new run (10 minutes, about two weeks ahead)</h3>
+<ol>
+<li>Create the WhatsApp group. Name it in the usual pattern, for example "IMDP SD(8) Strategy Dashboard Course".</li>
+<li>Set it so that only admins can send messages, and paste the course description into the group description.</li>
+<li>Copy the group's invite link.</li>
+<li>Add one row to the Cohorts tab: cohort name, start date (a Monday), last sign-up date (normally the Sunday before), the invite link and the group name.</li>
+<li>Add the next run before the current run's last sign-up date, so that the sign-up page always has a run to offer.</li>
+</ol>
+<p>People who signed up while no run was open are moved into the new run and emailed its link the next morning.</p>
+<h2 id="what-the-system-does-automatically">What the system does automatically</h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What happens</th>
+<th>Who receives it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At sign-up</td>
+<td>A new row is added to Sign-ups, in the next open run. A welcome email gives the start date and a Join the WhatsApp group button.</td>
+<td>The participant</td>
+</tr>
+<tr>
+<td>At sign-up, with no run open</td>
+<td>The row says "No open cohort". An email says the date is not set yet and that we will be in touch.</td>
+<td>The participant</td>
+</tr>
+<tr>
+<td>First morning after a new run is added</td>
+<td>Waiting people are moved into the new run and emailed its start date and group link.</td>
+<td>The participant</td>
+</tr>
+<tr>
+<td>Friday before a run starts</td>
+<td>A reminder with the start date and group link, sent only to people with nothing in On course.</td>
+<td>The participant</td>
+</tr>
+<tr>
+<td>About 07:00 on course days</td>
+<td>The Course today email: one box per live group, with the message, voice note points and buttons. It also lists people to check.</td>
+<td>The team</td>
+</tr>
+<tr>
+<td>About 07:00 on other days</td>
+<td>The Course today email only if there are people to check. Otherwise nothing is sent.</td>
+<td>The team</td>
+</tr>
+<tr>
+<td>About 10:00 (21:00 on Sundays)</td>
+<td>A reminder for any message not marked as posted.</td>
+<td>The team and the backup person</td>
+</tr>
+</tbody>
+</table>
+<p>Welcome and reminder emails come from the IMDP Mashauri Team, and replies go to Simon. The script records the date of each email in the Welcome email and Join reminder columns, so nobody is emailed twice. If a welcome email fails, the next morning's run sends it.</p>
+<p>A run only counts once its link starts with https://chat.whatsapp.com/. A group is only treated as live if at least one person has signed up for it.</p>
+<h2 id="changing-messages-and-settings">Changing messages and settings</h2>
+<h3>Course messages</h3>
+<p>The Messages tab is the master copy. Edit a message there, and the next Course today email uses the new text. There is no other copy to keep in step.</p>
+<ul>
+<li><strong>Day:</strong> 0 to 8. Day 0 is the Sunday evening welcome, and Day 8 is an optional follow-up.</li>
+<li><strong>Order:</strong> use 1 and 2 when a day has two messages, as Day 7 does.</li>
+<li><strong>When:</strong> a short note for the person posting, such as "Sunday evening".</li>
+<li><strong>Message to post:</strong> the exact text, with asterisks for bold.</li>
+<li><strong>Voice note points:</strong> what to say in that day's voice note.</li>
+</ul>
+<p>If a message still contains a placeholder in square brackets, such as [DEADLINE], the email shows a warning. Fill it in before posting.</p>
+<h3>Settings in the script</h3>
+<p>These are at the top of the script (Extensions &gt; Apps Script). After changing them, press Save and then redeploy (see below).</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TEAM_EMAILS</td>
+<td>Who gets the Course today email.</td>
+</tr>
+<tr>
+<td>BACKUP_EMAILS</td>
+<td>Who else gets the not-posted reminder, for example when Simon is away.</td>
+</tr>
+<tr>
+<td>CONTACT_EMAIL</td>
+<td>Where participants' replies go.</td>
+</tr>
+<tr>
+<td>SENDER_NAME</td>
+<td>The name participants see on emails.</td>
+</tr>
+<tr>
+<td>MORNING_HOUR, CHASE_HOUR, EVENING_HOUR</td>
+<td>The times of the morning email and the two reminders. After changing them, choose Course &gt; Install or repair the daily timers.</td>
+</tr>
+<tr>
+<td>SOURCE_NAMES</td>
+<td>Readable names for the ?src= tags on sign-up links.</td>
+</tr>
+<tr>
+<td>SEND_WELCOME_EMAILS</td>
+<td>Set to false only if another tool sends the welcome email instead.</td>
+</tr>
+</tbody>
+</table>
+<p>The text of the welcome and reminder emails is in the script, in the functions sendWelcome_ and sendJoinReminders_. Change it with care, keeping the quotation marks and plus signs in place, then redeploy (see below).</p>
+<h2 id="troubleshooting-and-one-off-setup">Troubleshooting and one-off setup</h2>
+<h3>Common problems</h3>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No Course today email arrived on a course day</td>
+<td>Check that the run has a real group link and at least one sign-up. Then choose Course &gt; Send today's 'Course today' email now. If it still does not come, choose Course &gt; Install or repair the daily timers.</td>
+</tr>
+<tr>
+<td>The sign-up page says "coming soon"</td>
+<td>No run is open. Add the next run to the Cohorts tab.</td>
+</tr>
+<tr>
+<td>A participant says they got no email</td>
+<td>Check their email address in Sign-ups, and ask them to look in spam. Correct the address, clear their Welcome email cell, and the next morning's run sends it again.</td>
+</tr>
+<tr>
+<td>A message went to the wrong group</td>
+<td>Delete it in WhatsApp (Delete for everyone), post it in the right group, and mark the right group as posted.</td>
+</tr>
+<tr>
+<td>The text needs a last-minute change</td>
+<td>Edit it in the Messages tab, then reopen the posting page.</td>
+</tr>
+<tr>
+<td>Two welcome emails arrive</td>
+<td>The old Zapier email is still on. Switch that Zap off.</td>
+</tr>
+</tbody>
+</table>
+<h3>Redeploying after a change to the script</h3>
+<p>Sign-ups use the deployed version of the script, so save alone is not enough. In Apps Script choose Deploy &gt; Manage deployments &gt; pencil icon &gt; Version: New version &gt; Deploy. The web address stays the same, so the sign-up page does not need changing.</p>
+<h3>One-off setup (done once, when the script is first installed)</h3>
+<ol>
+<li>Paste the script into Extensions &gt; Apps Script and press Save.</li>
+<li>Choose setup in the function menu and press Run. Allow the permissions Google asks for. setup adds the new columns and tabs, marks existing sign-ups so they are not emailed again, and installs the daily timers.</li>
+<li>Redeploy as above.</li>
+<li>Switch off the Zapier email to new sign-ups.</li>
+<li>Reload the sheet and choose Course &gt; Send me a test welcome email.</li>
+</ol>
+<p>The script file and install notes are kept in the project files as signup_sheet_script_v3.gs and HOW-TO-INSTALL.md.</p>
+<footer>Mashauri operating manual &middot; WhatsApp Strategy Dashboard course &middot; Script version 3 (16 December 2026). Source files: github.com/MashauriOrg/mashauri-incubator-strategy-dashboard, folder whatsapp-course.</footer>
+</main>
+</body>
+</html>

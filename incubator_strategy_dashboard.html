@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incubator Strategy Dashboard | Mashauri</title>
+<meta name="description" content="A free 7-day course for incubator managers: one short task a day, ending with a one-page picture of where your incubator stands and what to fix first.">
+<link rel="icon" href="https://www.mashauri.org/wp-content/uploads/2026/02/Mashauri-square-logo-small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>html, body { margin:0; padding:0; background:#fafafa; }</style>
+</head>
+<body>
+<style>
+#isd-app {
+  --m-red:#cd1d31; --m-red-deep:#a8121f; --m-red-ember:#7a0e16; --m-red-wash:#fde8eb;
+  --m-ink:#0e0e10; --m-charcoal:#1a1a1d; --m-slate:#3a3a40; --m-steel:#6b6b73;
+  --m-pebble:#b8b8be; --m-mist:#e5e5e9; --m-fog:#f1f1f4; --m-paper:#fafafa; --m-white:#ffffff; --m-bone:#f5f1ea;
+  --font-display:"Inter Tight","Inter","Helvetica Neue",Arial,sans-serif;
+  --font-sans:"Inter","Helvetica Neue",Arial,sans-serif;
+  --font-mono:"JetBrains Mono","SF Mono",ui-monospace,monospace;
+  --t-xs:12px; --t-sm:14px; --t-base:16px; --t-md:18px; --t-lg:22px; --t-xl:28px; --t-2xl:36px;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px;
+  --r-sm:4px; --r-md:8px; --r-lg:14px; --r-pill:999px;
+  --shadow-md:0 6px 24px -8px rgba(14,14,16,.12);
+  --ease-out:cubic-bezier(.2,.7,.2,1); --dur:200ms;
+  font-family:var(--font-sans); font-size:var(--t-base); line-height:1.55; color:var(--m-slate);
+  background:var(--m-paper); -webkit-text-size-adjust:100%;
+}
+#isd-app *, #isd-app *::before, #isd-app *::after { box-sizing:border-box; }
+#isd-app p { margin:0 0 var(--s-4); max-width:62ch; }
+#isd-app h1, #isd-app h2, #isd-app h3 { font-family:var(--font-display); color:var(--m-ink); margin:0; }
+#isd-app :focus-visible { outline:2px solid var(--m-red); outline-offset:2px; }
+.isd-wrap { max-width:760px; margin:0 auto; padding:0 var(--s-4); }
+
+/* Hero */
+.isd-hero { background:var(--m-charcoal); color:var(--m-pebble); padding:var(--s-6) 0 var(--s-5); position:relative; overflow:hidden; }
+.isd-chev { position:absolute; top:0; left:0; width:0; height:0; border-top:56px solid var(--m-red); border-right:56px solid transparent; }
+.isd-pill { display:inline-block; font-family:var(--font-mono); font-size:var(--t-xs); letter-spacing:.1em; text-transform:uppercase; background:var(--m-red); color:var(--m-white); border-radius:var(--r-pill); padding:4px 12px; margin-bottom:var(--s-3); }
+#isd-app .isd-hero h1 { color:var(--m-white); font-size:var(--t-xl); font-weight:800; letter-spacing:-.02em; line-height:1.1; margin-bottom:var(--s-3); }
+.isd-hero h1 span { border-bottom:3px solid var(--m-red); }
+#isd-app .isd-hero p { color:var(--m-pebble); margin-bottom:var(--s-4); }
+.isd-progress { display:flex; align-items:center; gap:var(--s-3); font-family:var(--font-mono); font-size:var(--t-xs); letter-spacing:.14em; text-transform:uppercase; color:var(--m-pebble); }
+.isd-bar { flex:1; height:6px; background:var(--m-ink); border-radius:var(--r-pill); overflow:hidden; }
+.isd-bar i { display:block; height:100%; width:0; background:var(--m-red); transition:width var(--dur) var(--ease-out); }
+
+.isd-hero .isd-wrap { position:relative; }
+.isd-logo-top { position:absolute; top:0; right:var(--s-4); display:block; }
+.isd-logo-top img, .isd-logo-foot img { display:block; border-radius:var(--r-sm); background:var(--m-white); }
+#isd-app .isd-hero .isd-pill { margin-top:var(--s-2); }
+#isd-app .isd-hero h1 { padding-right:72px; }
+.isd-logo-foot { display:inline-block; margin-bottom:var(--s-3); }
+
+/* Day navigation */
+.isd-nav { background:var(--m-white); border-bottom:1px solid var(--m-mist); position:sticky; top:0; z-index:5; }
+.isd-nav .isd-wrap { display:flex; gap:var(--s-2); overflow-x:auto; padding-top:var(--s-3); padding-bottom:var(--s-3); }
+#isd-app .isd-nav button.isd-daybtn {
+  flex:0 0 auto; min-width:44px; min-height:44px; padding:0 12px; border-radius:var(--r-pill) !important;
+  font-family:var(--font-mono) !important; font-size:var(--t-sm) !important; letter-spacing:0 !important; text-transform:none !important;
+  background:var(--m-fog) !important; color:var(--m-slate) !important; border:1px solid var(--m-mist) !important;
+  background-image:none !important; box-shadow:none !important; text-shadow:none !important; cursor:pointer;
+}
+#isd-app .isd-nav button.isd-daybtn.is-done { background:var(--m-red-wash) !important; color:var(--m-red) !important; border-color:var(--m-red) !important; }
+#isd-app .isd-nav button.isd-daybtn.is-active,
+#isd-app .isd-nav button.isd-daybtn.is-active:hover,
+#isd-app .isd-nav button.isd-daybtn.is-active:focus { background:var(--m-red) !important; color:var(--m-white) !important; border-color:var(--m-red) !important; }
+
+/* Day panel */
+.isd-main { padding:var(--s-5) 0 var(--s-7); }
+.isd-day { display:none; }
+.isd-day.is-active { display:block; }
+.isd-kicker { font-family:var(--font-mono); font-size:var(--t-xs); letter-spacing:.14em; text-transform:uppercase; color:var(--m-red); margin-bottom:var(--s-2); }
+#isd-app .isd-day h2 { font-size:var(--t-xl); font-weight:800; letter-spacing:-.02em; line-height:1.15; margin-bottom:var(--s-4); }
+#isd-app .isd-day h3 { font-size:var(--t-md); font-weight:700; margin:var(--s-5) 0 var(--s-3); }
+.isd-idea { background:var(--m-white); border:1px solid var(--m-mist); border-radius:var(--r-md); padding:var(--s-5); margin-bottom:var(--s-5); }
+.isd-idea p:last-child { margin-bottom:0; }
+.isd-task { background:var(--m-red-wash); border-left:3px solid var(--m-red); border-radius:var(--r-md); padding:var(--s-4) var(--s-5); margin-bottom:var(--s-5); }
+.isd-task .isd-kicker { margin-bottom:var(--s-1); }
+.isd-task p { margin:0; color:var(--m-slate); }
+.isd-card { background:var(--m-white); border:1px solid var(--m-mist); border-radius:var(--r-md); padding:var(--s-4); margin-bottom:var(--s-3); }
+.isd-card h4 { font-family:var(--font-display); color:var(--m-ink); font-size:var(--t-base); font-weight:700; margin:0 0 var(--s-1); }
+.isd-card .isd-note { font-size:var(--t-sm); color:var(--m-steel); margin:0 0 var(--s-3); }
+.isd-small { font-size:var(--t-sm); color:var(--m-steel); }
+
+#isd-app label.isd-label { display:block; font-weight:600; color:var(--m-ink); margin:var(--s-3) 0 var(--s-1); }
+#isd-app textarea, #isd-app input[type=text], #isd-app select {
+  width:100%; font:inherit; font-size:var(--t-base); color:var(--m-ink); background:var(--m-white);
+  border:1px solid var(--m-pebble); border-radius:var(--r-md); padding:10px 12px; min-height:44px; margin:0;
+}
+#isd-app textarea { min-height:84px; resize:vertical; }
+#isd-app textarea:focus, #isd-app input:focus, #isd-app select:focus { border-color:var(--m-red); outline:none; box-shadow:0 0 0 2px var(--m-red-wash); }
+.isd-check { display:flex; gap:var(--s-3); align-items:flex-start; padding:var(--s-2) 0; cursor:pointer; }
+#isd-app .isd-check input { width:22px; height:22px; margin-top:2px; accent-color:var(--m-red); flex:0 0 auto; }
+.isd-range { display:flex; align-items:center; gap:var(--s-3); }
+#isd-app .isd-range input[type=range] { flex:1; accent-color:var(--m-red); height:32px; margin:0; }
+.isd-range output { font-family:var(--font-display); font-weight:800; font-size:var(--t-lg); color:var(--m-red); min-width:24px; text-align:right; }
+.isd-scale { display:flex; justify-content:space-between; gap:var(--s-3); font-size:var(--t-sm); color:var(--m-steel); }
+.isd-scale span { max-width:48%; }
+.isd-scale span:last-child { text-align:right; }
+.isd-stack { display:flex; height:22px; border-radius:var(--r-sm); overflow:hidden; background:var(--m-fog); margin:var(--s-2) 0; }
+.isd-stack i { display:block; height:100%; }
+.isd-fs-c { background:var(--m-charcoal); }
+.isd-fs-b { background:var(--m-red); }
+.isd-fs-o { background:var(--m-pebble); }
+.isd-fs-u { background:var(--m-mist); }
+.isd-legend { display:flex; flex-wrap:wrap; gap:var(--s-2) var(--s-4); font-size:var(--t-sm); color:var(--m-slate); }
+.isd-legend span { display:inline-flex; align-items:center; gap:6px; }
+.isd-legend i { display:inline-block; width:12px; height:12px; border-radius:2px; }
+.isd-row2 { display:grid; grid-template-columns:1fr 1fr; gap:var(--s-3); }
+.isd-stagerow { display:grid; grid-template-columns:1fr 96px; gap:var(--s-3); align-items:center; padding:var(--s-2) 0; border-bottom:1px solid var(--m-mist); }
+.isd-stagerow label { color:var(--m-ink); font-weight:500; }
+#isd-app .isd-stagerow input { text-align:right; }
+#isd-stages { margin:var(--s-3) 0 var(--s-4); }
+.isd-cols { display:flex; align-items:flex-end; gap:var(--s-1); height:170px; border-bottom:2px solid var(--m-ink); padding-top:var(--s-2); }
+.isd-col { flex:1; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:var(--s-1); }
+.isd-col b { font-family:var(--font-display); font-weight:700; color:var(--m-ink); font-size:var(--t-sm); }
+.isd-col i { display:block; width:100%; max-width:64px; background:var(--m-charcoal); border-radius:var(--r-sm) var(--r-sm) 0 0; }
+.isd-col i.isd-top { background:var(--m-red); }
+.isd-collabels { display:flex; gap:var(--s-1); margin-top:var(--s-2); }
+.isd-collabels span { flex:1; min-width:0; overflow-wrap:break-word; text-align:center; font-size:var(--t-sm); line-height:1.3; color:var(--m-steel); }
+
+/* Buttons */
+.isd-actions { display:flex; flex-wrap:wrap; gap:var(--s-3); margin-top:var(--s-5); }
+#isd-app button.isd-btn, #isd-app a.isd-btn {
+  display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 var(--s-5);
+  font-family:var(--font-sans) !important; font-size:var(--t-base) !important; font-weight:600 !important; letter-spacing:0 !important; text-transform:none !important;
+  border-radius:var(--r-md) !important; background:var(--m-red) !important; color:var(--m-white) !important; border:2px solid var(--m-red) !important;
+  background-image:none !important; box-shadow:none !important; text-shadow:none !important; text-decoration:none !important; cursor:pointer;
+}
+#isd-app button.isd-btn:hover, #isd-app button.isd-btn:focus, #isd-app a.isd-btn:hover, #isd-app a.isd-btn:focus { background:var(--m-red-deep) !important; border-color:var(--m-red-deep) !important; color:var(--m-white) !important; }
+#isd-app button.isd-btn.isd-outline, #isd-app a.isd-btn.isd-outline { background:transparent !important; color:var(--m-red) !important; }
+#isd-app button.isd-btn.isd-outline:hover, #isd-app button.isd-btn.isd-outline:focus, #isd-app a.isd-btn.isd-outline:hover, #isd-app a.isd-btn.isd-outline:focus { background:var(--m-red-wash) !important; color:var(--m-red) !important; border-color:var(--m-red) !important; }
+.isd-saved { font-size:var(--t-sm); color:var(--m-steel); margin-top:var(--s-3); }
+.isd-donebox { flex:1 1 100%; background:var(--m-white); border:1px solid var(--m-mist); border-left:3px solid var(--m-red); border-radius:var(--r-md); padding:var(--s-4) var(--s-5); }
+.isd-donebox strong { display:block; font-family:var(--font-display); font-size:var(--t-md); color:var(--m-ink); margin-bottom:var(--s-1); }
+#isd-app .isd-donebox p { margin:0; }
+
+/* Results */
+.isd-bars { margin:var(--s-2) 0; }
+.isd-barrow { display:grid; grid-template-columns:130px 1fr 28px; gap:var(--s-2); align-items:center; margin-bottom:var(--s-2); font-size:var(--t-sm); color:var(--m-slate); }
+.isd-track { height:10px; background:var(--m-fog); border-radius:var(--r-pill); overflow:hidden; }
+.isd-track i { display:block; height:100%; background:var(--m-red); }
+.isd-track i.isd-ok { background:var(--m-charcoal); }
+.isd-barrow b { font-family:var(--font-display); color:var(--m-ink); text-align:right; }
+.isd-stats { display:grid; grid-template-columns:1fr 1fr; gap:var(--s-3); margin-bottom:var(--s-3); }
+.isd-stat { background:var(--m-fog); border:1px solid var(--m-mist); border-radius:var(--r-md); padding:var(--s-4); }
+.isd-stat strong { display:block; font-family:var(--font-display); font-weight:800; font-size:var(--t-xl); color:var(--m-red); line-height:1.1; }
+.isd-stat span { font-size:var(--t-sm); color:var(--m-steel); }
+.isd-rank { list-style:none; margin:0; padding:0; }
+.isd-rank li { display:flex; justify-content:space-between; gap:var(--s-3); padding:var(--s-3) 0; border-bottom:1px solid var(--m-mist); }
+.isd-rank li:last-child { border-bottom:none; }
+.isd-tag { flex:0 0 auto; align-self:flex-start; font-family:var(--font-mono); font-size:var(--t-xs); letter-spacing:.1em; text-transform:uppercase; border-radius:var(--r-pill); padding:3px 10px; background:var(--m-fog); color:var(--m-steel); }
+.isd-tag.isd-quick { background:var(--m-red); color:var(--m-white); }
+.isd-tag.isd-big { background:var(--m-ink); color:var(--m-white); }
+.isd-tag.isd-tidy { background:var(--m-red-wash); color:var(--m-red); }
+.isd-logic { display:grid; grid-template-columns:1fr; gap:var(--s-3); }
+.isd-logic .isd-card { border-left:3px solid var(--m-red); margin:0; }
+.isd-logic .isd-card:nth-child(2) { border-left-color:var(--m-charcoal); }
+.isd-logic .isd-card:nth-child(3) { border-left-color:var(--m-steel); }
+.isd-sum p { white-space:pre-wrap; }
+.isd-empty { color:var(--m-steel); font-style:italic; }
+
+.isd-flow { display:grid; grid-template-columns:1fr; gap:var(--s-2); }
+.isd-flowcol { background:var(--m-white); border:1px solid var(--m-mist); border-top:4px solid var(--m-red); border-radius:var(--r-md); padding:var(--s-4); }
+.isd-flow-out { border-top-color:var(--m-charcoal); }
+.isd-flow-imp { border-top-color:var(--m-steel); }
+.isd-flowhead { margin-bottom:var(--s-3); }
+.isd-flowhead strong { display:block; font-family:var(--font-display); font-size:var(--t-lg); color:var(--m-ink); }
+.isd-flowhead span { font-size:var(--t-sm); color:var(--m-steel); }
+.isd-flowarrow { display:flex; align-items:center; justify-content:center; color:var(--m-red); }
+.isd-flowarrow svg { transform:rotate(90deg); }
+.isd-chip { background:var(--m-fog); border-radius:var(--r-md); padding:var(--s-3); margin-bottom:var(--s-2); }
+.isd-chip:last-child { margin-bottom:0; }
+.isd-chiptop { display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-1) var(--s-2); align-items:flex-start; }
+.isd-chiptop b { flex:1 1 130px; min-width:0; color:var(--m-ink); font-weight:600; font-size:var(--t-base); }
+.isd-chiptop .isd-tag { white-space:nowrap; }
+#isd-app .isd-chip p { margin:4px 0 0; font-size:var(--t-sm); color:var(--m-slate); }
+.isd-stack-sm { height:8px; margin:8px 0 0; }
+.isd-tag.isd-ok-tag { background:var(--m-charcoal); color:var(--m-white); }
+.isd-mxaxis { display:grid; grid-template-columns:1fr 1fr; gap:var(--s-2); margin-bottom:var(--s-2); font-family:var(--font-mono); font-size:var(--t-xs); letter-spacing:.14em; text-transform:uppercase; color:var(--m-steel); text-align:center; }
+.isd-matrix { display:grid; grid-template-columns:1fr 1fr; gap:var(--s-2); }
+.isd-quad { background:var(--m-white); border:1px solid var(--m-mist); border-radius:var(--r-md); padding:var(--s-3); min-height:120px; }
+.isd-q-quick { border:2px solid var(--m-red); background:var(--m-red-wash); }
+.isd-q-big { border:2px solid var(--m-charcoal); }
+.isd-q-park { background:var(--m-fog); }
+.isd-quadhead { margin-bottom:var(--s-2); }
+.isd-quadhead small { display:block; font-size:var(--t-sm); color:var(--m-steel); margin-top:4px; line-height:1.3; }
+.isd-qitem { background:var(--m-white); border:1px solid var(--m-mist); border-radius:var(--r-sm); padding:6px 8px; margin-top:6px; font-size:var(--t-sm); color:var(--m-ink); line-height:1.35; }
+.isd-qitem.is-picked { border:2px solid var(--m-red); }
+.isd-qitem b { display:block; font-family:var(--font-mono); font-size:var(--t-xs); letter-spacing:.1em; text-transform:uppercase; color:var(--m-red); margin-top:4px; font-weight:500; }
+.isd-next { background:var(--m-charcoal); border-radius:var(--r-md); padding:var(--s-4) var(--s-5); margin-top:var(--s-4); }
+.isd-next .isd-kicker { color:var(--m-pebble); }
+#isd-app .isd-next p { color:var(--m-white); font-size:var(--t-md); }
+@media (min-width:640px) {
+  .isd-flow { grid-template-columns:1fr auto 1fr auto 1fr; align-items:start; }
+  .isd-flowarrow { padding-top:48px; }
+  .isd-flowarrow svg { transform:none; }
+}
+
+/* Site footer (standalone page) */
+.isd-site-foot { background:var(--m-charcoal); color:var(--m-pebble); padding:var(--s-6) 0; position:relative; }
+.isd-site-foot::before { content:""; position:absolute; bottom:0; right:0; width:0; height:0; border-bottom:40px solid var(--m-red); border-left:40px solid transparent; }
+.isd-sf-brand { display:flex; align-items:center; gap:var(--s-3); margin-bottom:var(--s-4); }
+.isd-sf-brand img { display:block; border-radius:var(--r-sm); background:var(--m-white); }
+.isd-sf-brand strong { display:block; font-family:var(--font-display); font-size:var(--t-lg); color:var(--m-white); }
+.isd-sf-brand span { font-size:var(--t-sm); color:var(--m-pebble); }
+.isd-sf-links { list-style:none; margin:0 0 var(--s-4); padding:0; display:flex; flex-wrap:wrap; gap:var(--s-2) var(--s-5); }
+#isd-app .isd-sf-links a { color:var(--m-white); text-decoration:underline; text-underline-offset:3px; }
+#isd-app .isd-sf-links a:focus-visible { outline-color:var(--m-white); }
+#isd-app .isd-sf-copy { font-size:var(--t-sm); color:var(--m-pebble); margin:0; }
+
+/* IMDP Strategy & Design certificate offer */
+#isd-app .isd-offer p.isd-offer-more { margin:var(--s-4) 0 0; font-size:var(--t-sm); }
+#isd-app .isd-offer p.isd-offer-more a { color:var(--m-white); text-decoration:underline; text-underline-offset:3px; }
+#isd-app .isd-offer p.isd-offer-more a:focus-visible { outline-color:var(--m-white); }
+#isd-app .isd-offer .isd-offer-prices strong { color:var(--m-white); }
+.isd-offer { background:var(--m-charcoal); color:var(--m-pebble); border-radius:var(--r-md); padding:var(--s-6) var(--s-5) var(--s-5); margin-top:var(--s-6); position:relative; overflow:hidden; }
+.isd-offer .isd-kicker { color:var(--m-pebble); }
+.isd-offer .isd-chev { border-top-width:28px; border-right-width:28px; }
+#isd-app .isd-offer h3 { color:var(--m-white); font-size:var(--t-lg); margin:0 0 var(--s-3); }
+#isd-app .isd-offer p { color:var(--m-pebble); }
+.isd-offer ul { margin:0 0 var(--s-4); padding-left:20px; }
+.isd-offer li { margin-bottom:var(--s-1); }
+#isd-app .isd-offer a.isd-btn { background:var(--m-white) !important; color:var(--m-red) !important; border-color:var(--m-white) !important; }
+#isd-app .isd-offer a.isd-btn:hover, #isd-app .isd-offer a.isd-btn:focus { background:var(--m-white) !important; color:var(--m-red-deep) !important; transform:translateY(-2px); }
+
+.isd-foot { font-size:var(--t-sm); color:var(--m-steel); border-top:1px solid var(--m-mist); padding-top:var(--s-4); margin-top:var(--s-6); }
+#isd-app .isd-foot button.isd-link { background:none !important; border:none !important; box-shadow:none !important; padding:0 !important; color:var(--m-red) !important; text-decoration:underline !important; font:inherit !important; cursor:pointer; min-height:0; }
+
+@media (min-width:640px) {
+  #isd-app .isd-hero h1 { font-size:var(--t-2xl); }
+  .isd-logic { grid-template-columns:repeat(3,1fr); }
+  .isd-stats { grid-template-columns:repeat(4,1fr); }
+  .isd-barrow { grid-template-columns:180px 1fr 28px; }
+}
+@media (prefers-reduced-motion:reduce) { #isd-app * { transition:none !important; animation:none !important; } }
+@media print {
+  .isd-nav, .isd-hero, .isd-actions, .isd-foot, .isd-offer, .isd-day:not(#isd-day-7) { display:none !important; }
+  #isd-day-7 { display:block !important; }
+  #isd-day-7 .isd-idea, #isd-day-7 .isd-task, #isd-day-7 .isd-reflect { display:none !important; }
+  .isd-card, .isd-stat { break-inside:avoid; }
+  #isd-app { background:var(--m-white); }
+}
+</style>
+
+<div id="isd-app">
+  <header class="isd-hero">
+    <div class="isd-chev" aria-hidden="true"></div>
+    <div class="isd-wrap">
+      <a class="isd-logo-top" href="https://mashauri.org" aria-label="Mashauri home"><img src="https://www.mashauri.org/wp-content/uploads/2026/02/Mashauri-square-logo-small.png" alt="Mashauri" width="56" height="56" onerror="this.parentNode.style.display='none'"></a>
+      <span class="isd-pill">Free 7-day course</span>
+      <h1>Your incubator <span>strategy dashboard</span></h1>
+      <p>One short task a day. By day seven you will have a one-page picture of where your incubator stands and what to fix first.</p>
+      <div class="isd-progress"><span id="isd-progress-label">0 of 7 days done</span><div class="isd-bar"><i id="isd-progress-bar"></i></div></div>
+    </div>
+  </header>
+
+  <nav class="isd-nav" aria-label="Course days">
+    <div class="isd-wrap" id="isd-daynav"></div>
+  </nav>
+
+  <main class="isd-main">
+    <div class="isd-wrap">
+
+      <!-- DAY 1 -->
+      <section class="isd-day" id="isd-day-1" aria-labelledby="isd-h-1">
+        <div class="isd-kicker">Day 1 of 7 &middot; 10 minutes</div>
+        <h2 id="isd-h-1">Why university incubators stall</h2>
+        <div class="isd-idea">
+          <p>Research on university-based incubators keeps finding the same five weaknesses. They are rarely anyone&rsquo;s fault. They come from sitting inside an institution that was built to teach and research, not to start companies.</p>
+          <p>Most incubators are strong on one or two of these and quietly exposed on the others. Knowing which is which is the first step in any strategy.</p>
+        </div>
+        <div class="isd-task"><div class="isd-kicker">Your task</div><p>Score your incubator honestly on each of the five weaknesses. 1 means &ldquo;this is an area of weakness for us&rdquo;; 5 means &ldquo;we have this covered&rdquo;. The quick test under each one will help you decide.</p></div>
+        <div id="isd-limits"></div>
+        <div class="isd-stats" id="isd-d1-stats"></div>
+      </section>
+
+      <!-- DAY 2 -->
+      <section class="isd-day" id="isd-day-2" aria-labelledby="isd-h-2">
+        <div class="isd-kicker">Day 2 of 7 &middot; 10 minutes</div>
+        <h2 id="isd-h-2">What is your incubator for, and who is it for?</h2>
+        <div class="isd-idea">
+          <p>A startup exploring an idea needs something very different from a startup with its first paying customers.</p>
+          <p>Many incubators support founders at every stage, and that can be a real strength. But almost none support every stage equally. Most of the people who come through your doors are at one or two stages, and that is where your time, money and programme design need to be strongest.</p>
+          <p>Knowing that shape, rather than assuming it, is where good programme design starts.</p>
+        </div>
+        <div class="isd-task"><div class="isd-kicker">Your task</div><p>Write your mission in one sentence. Then give a rough count of how many founders or ventures went through each stage with you last year. Rough is fine: the shape matters more than the exact numbers.</p></div>
+        <label class="isd-label" for="isd-mission">Our mission in one sentence</label>
+        <p class="isd-small">Try: &ldquo;We help [who] get from [where they start] to [where they finish] by [how].&rdquo;</p>
+        <textarea id="isd-mission" data-key="mission"></textarea>
+        <h3>How many went through each stage last year?</h3>
+        <p class="isd-small">Count actual numbers from last year, not what you planned. A venture that moved through several stages counts in each of them. If you enter zero for a stage, we will take it that you do not support that stage at the moment.</p>
+        <label class="isd-label" for="isd-unit">We are counting</label>
+        <select id="isd-unit" data-key="countUnit">
+          <option value="founders">Founders (individuals)</option>
+          <option value="ventures">Ventures (teams or startups)</option>
+        </select>
+        <div id="isd-stages"></div>
+        <div class="isd-card"><div id="isd-stagechart"></div></div>
+        <label class="isd-label" for="isd-services">The main support we give at the busiest stages</label>
+        <textarea id="isd-services" data-key="services" placeholder="e.g. workshops, mentors, desk space, small grants, investor introductions"></textarea>
+      </section>
+
+      <!-- DAY 3 -->
+      <section class="isd-day" id="isd-day-3" aria-labelledby="isd-h-3">
+        <div class="isd-kicker">Day 3 of 7 &middot; 15 minutes</div>
+        <h2 id="isd-h-3">Milestones, not calendars</h2>
+        <div class="isd-idea">
+          <p>Many programmes move everyone along by date: week four is pitching, week eight is demo day, ready or not. The result is polished pitches for businesses nobody has tested.</p>
+          <p>A milestone-based programme moves a startup on when it has evidence, such as twenty customer conversations or a first paid pilot. Time still matters, but progress is measured by what founders have learned and proved.</p>
+        </div>
+        <div class="isd-task"><div class="isd-kicker">Your task</div><p>List up to five milestones a startup must reach to finish your programme, then say how startups currently move on.</p></div>
+        <div id="isd-milestones"></div>
+        <label class="isd-label" for="isd-movement">How do startups move through your programme today?</label>
+        <select id="isd-movement" data-key="movement">
+          <option value="">Choose one</option>
+          <option>Mostly by calendar dates</option>
+          <option>Mostly by milestones they reach</option>
+          <option>A mix of both</option>
+        </select>
+      </section>
+
+      <!-- DAY 4 -->
+      <section class="isd-day" id="isd-day-4" aria-labelledby="isd-h-4">
+        <div class="isd-kicker">Day 4 of 7 &middot; 15 minutes</div>
+        <h2 id="isd-h-4">What you really have to work with</h2>
+        <div class="isd-idea">
+          <p>A logic model is a simple chain: what you put in (inputs), what you produce with it (outputs), and the lasting change that results (impact). It is the clearest way to show a funder or a vice-chancellor how their money turns into results.</p>
+          <p>Today is the first link in the chain. Be realistic: not what the strategy document says, but what you could rely on next year.</p>
+        </div>
+        <div class="isd-task"><div class="isd-kicker">Your task</div><p>List each of your funding streams separately, with a rough yearly amount and what happens to it next year. Then describe your space, and list your paid staff and the external people you rely on.</p></div>
+        <h3>Funding streams</h3>
+        <p class="isd-small">List every major source separately. Use rough yearly amounts in your own currency; the dashboard works out the shares for you. For example: university core budget (continues), Corporate ABC sponsorship (bid each year), Corporate DEF donation (one-off), national grant (apply each year).</p>
+        <div id="isd-funds"></div>
+        <div class="isd-actions" style="margin-top:0"><button type="button" class="isd-btn isd-outline" id="isd-addfund">Add another funding stream</button></div>
+        <div class="isd-card" style="margin-top:16px"><div id="isd-fundresult"></div></div>
+        <h3>Space and facilities</h3>
+        <div id="isd-inputs"></div>
+        <h3>Paid staff</h3>
+        <p class="isd-small">List each paid role that works on the incubator, including part-time roles and people who give it only some of their time.</p>
+        <div id="isd-staff"></div>
+        <div class="isd-actions" style="margin-top:0"><button type="button" class="isd-btn isd-outline" id="isd-addstaff">Add another role</button></div>
+        <div class="isd-card" style="margin-top:16px"><div id="isd-staffresult"></div></div>
+        <h3>External people: mentors, experts and partners</h3>
+        <p class="isd-small">List each group or partner separately, for example &ldquo;volunteer mentors&rdquo;, &ldquo;alumni founders&rdquo; or &ldquo;partner law firm&rdquo;, with roughly how many people were actively involved last year.</p>
+        <div id="isd-ext"></div>
+        <div class="isd-actions" style="margin-top:0"><button type="button" class="isd-btn isd-outline" id="isd-addext">Add another group</button></div>
+        <div class="isd-card" style="margin-top:16px"><div id="isd-extresult"></div></div>
+      </section>
+
+      <!-- DAY 5 -->
+      <section class="isd-day" id="isd-day-5" aria-labelledby="isd-h-5">
+        <div class="isd-kicker">Day 5 of 7 &middot; 15 minutes</div>
+        <h2 id="isd-h-5">What you count versus what matters</h2>
+        <div class="isd-idea">
+          <p>Outputs are the things you can count within a year: workshops run, startups supported, mentoring hours. Impact is what is still true three to five years later: companies still trading, jobs created, investment raised.</p>
+          <p>Most incubators report outputs because they are easy. Funders increasingly ask about impact. The gap between the two is where credibility is won or lost.</p>
+        </div>
+        <div class="isd-task"><div class="isd-kicker">Your task</div><p>Name three outputs you count and two impact measures that matter, and say whether you track each one today.</p></div>
+        <h3>Outputs (within 12 months)</h3>
+        <div id="isd-outputs"></div>
+        <h3>Impact (three to five years)</h3>
+        <div id="isd-impacts"></div>
+      </section>
+
+      <!-- DAY 6 -->
+      <section class="isd-day" id="isd-day-6" aria-labelledby="isd-h-6">
+        <div class="isd-kicker">Day 6 of 7 &middot; 15 minutes</div>
+        <h2 id="isd-h-6">Where it hurts, and what to fix first</h2>
+        <div class="isd-idea">
+          <p>Strong programmes are not designed once. They are adjusted, cohort by cohort, based on what the evidence shows. That only works if you are clear about which problems matter most and which are cheapest to fix.</p>
+          <p>Below are common problems in university incubators. For each one, first decide whether it is a problem for you at all, and if so, how serious. Only then think about how hard it would be to fix.</p>
+          <p><strong>Easy</strong> means you could fix it yourselves within weeks. <strong>Moderate</strong> means it needs some planning or budget. <strong>Hard</strong> means it needs major funding or decisions by other people. The list at the bottom ranks the problems for you.</p>
+        </div>
+        <div class="isd-task"><div class="isd-kicker">Your task</div><p>For each problem, answer &ldquo;Is this a problem for us?&rdquo;. If it is, say how hard it would be to fix. Then pick one quick win and one bigger bet.</p></div>
+        <div id="isd-gaps"></div>
+        <h3>Your ranked list</h3>
+        <div class="isd-card"><ul class="isd-rank" id="isd-rank"></ul></div>
+        <div class="isd-row2">
+          <div><label class="isd-label" for="isd-quickwin">My quick win</label><select id="isd-quickwin" data-key="quickwin"></select></div>
+          <div><label class="isd-label" for="isd-bigbet">My bigger bet</label><select id="isd-bigbet" data-key="bigbet"></select></div>
+        </div>
+      </section>
+
+      <!-- DAY 7 -->
+      <section class="isd-day" id="isd-day-7" aria-labelledby="isd-h-7">
+        <div class="isd-kicker">Day 7 of 7 &middot; 10 minutes</div>
+        <h2 id="isd-h-7">Your incubator on one page</h2>
+        <div class="isd-idea">
+          <p>Everything you have done this week is below. This is the start of a strategic map: the picture you would need before redesigning a programme or making the case for more budget.</p>
+        </div>
+        <div class="isd-task isd-reflect"><div class="isd-kicker">Your task</div><p>Read it through, then answer one question: what is the one thing you will change in the next 30 days?</p></div>
+        <div class="isd-reflect">
+          <label class="isd-label" for="isd-oneThing">The one thing I will change in the next 30 days</label>
+          <textarea id="isd-oneThing" data-key="oneThing"></textarea>
+        </div>
+        <div id="isd-summary" class="isd-sum"></div>
+        <div class="isd-actions">
+          <button type="button" class="isd-btn" id="isd-print">Save as PDF</button>
+          <button type="button" class="isd-btn isd-outline" id="isd-email">Share my summary</button>
+          <button type="button" class="isd-btn isd-outline" id="isd-share">Send it to Simon on WhatsApp</button>
+        </div>
+        <div class="isd-offer">
+          <div class="isd-chev" aria-hidden="true"></div>
+          <div class="isd-kicker">What comes next</div>
+          <h3>IMDP Certificate in Strategic Planning and Programme Design</h3>
+          <p>This 7-day course has given you a taste of what the programme is like. The IMDP Certificate in Strategic Planning and Programme Design is where you dive into that in more detail and redesign your programme.</p>
+          <p>It is one of eight standalone certificates. Complete all eight and you earn the full Incubator Managers Development Programme.</p>
+          <ul>
+            <li>The Startup Spiral and milestone-based programme design</li>
+            <li>Adaptive design: how to redesign between cohorts</li>
+            <li>A full logic model, drafted and checked</li>
+            <li>Your first strategic mapping exercise, assessed</li>
+            <li>A certificate on completion</li>
+          </ul>
+          <p id="isd-offer-price"></p>
+          <p class="isd-offer-prices"><span id="isd-offer-standard"></span><br><strong id="isd-offer-special"></strong></p>
+          <a class="isd-btn" id="isd-offer-link" href="#">Join IMDP Strategy &amp; Design</a>
+          <p class="isd-offer-more">Want the bigger picture? <a id="isd-imdp-link" href="https://www.mashauri.org/imdp3-information-page/" target="_blank" rel="noopener">Find out about the full Incubator Managers Development Programme</a></p>
+        </div>
+      </section>
+
+      <div class="isd-actions" id="isd-daynext"></div>
+      <p class="isd-saved" id="isd-saved" aria-live="polite"></p>
+
+      <div class="isd-foot">
+        <p>Your answers are saved on this device only, in this browser. Please use the same phone or computer each day. If the link opens inside WhatsApp, use the menu to open it in your normal browser.</p>
+        <p>From Mashauri &middot; Incubator Managers Development Programme. <button type="button" class="isd-link" id="isd-reset">Clear my answers</button></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="isd-site-foot">
+    <div class="isd-wrap">
+      <div class="isd-sf-brand">
+        <a href="https://mashauri.org" aria-label="Mashauri home"><img src="https://www.mashauri.org/wp-content/uploads/2026/02/Mashauri-square-logo-small.png" alt="Mashauri" width="48" height="48" onerror="this.style.display='none'"></a>
+        <div>
+          <strong>Mashauri</strong>
+          <span>Incubator Managers Development Programme</span>
+        </div>
+      </div>
+      <ul class="isd-sf-links">
+        <li><a href="https://mashauri.org">mashauri.org</a></li>
+        <li><a href="mailto:simon.gifford@mashauri.org">simon.gifford@mashauri.org</a></li>
+      </ul>
+      <p class="isd-sf-copy">&copy; 2026 Mashauri. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- Edit these before publishing ---- */
+  var ISD_CONFIG = {
+    module1Url: "https://mashauri-courses.org/",        /* enrolment page for the IMDP Strategy & Design certificate */
+    priceText: "Two weeks, online, with a certificate.",
+    standardPriceText: "Standard price: \u00a3350 (or the rand equivalent)",
+    specialPriceText: "Special price for WhatsApp course completers: \u00a3200 (or the rand equivalent)",
+    feedbackEmail: "simon.gifford@mashauri.org",
+    feedbackWhatsApp: "34607950562",   /* international format, digits only */
+    storageKey: "mashauri-isd-v1"
+  };
+
+  var app = document.getElementById("isd-app");
+  if (!app) return;
+
+  var LIMITS = [
+    { id: "mission", label: "Mission clarity", short: "Mission",
+      text: "The incubator has no single, agreed answer to 'what are we for, and for whom?'",
+      test: "Would your university leadership, your main funder and your own team give the same one-sentence answer?" },
+    { id: "finance", label: "Financial sustainability", short: "Finance",
+      text: "The incubator relies on too few sources of money, or on money that could disappear at short notice.",
+      test: "If your largest source of funding stopped next year, would the incubator still be running?" },
+    { id: "industry", label: "Industry connections", short: "Industry links",
+      text: "Your startups have no reliable, ongoing route to companies, customers and investors. Contacts depend on who happens to know whom.",
+      test: "Could you name five companies or investors who worked with your startups in the last year, and would they come back?" },
+    { id: "mindset", label: "Founder mindset", short: "Founder mindset",
+      text: "Participants learn about starting a business, but do not start behaving like founders.",
+      test: "Are most of your participants still working on their venture three months after the programme ends?" },
+    { id: "after", label: "Life after the programme", short: "After the programme",
+      text: "Support stops when the programme ends, so startups stall and you lose track of them.",
+      test: "Do you know what happened to the startups from your last three cohorts?" }
+  ];
+  var STAGES = [
+    "Exploring an idea",
+    "Checking the problem is real",
+    "Building and testing a first version",
+    "First customers and revenue",
+    "Growing and raising investment"
+  ];
+  var STAGE_SHORT = ["Idea", "Problem", "First version", "Customers", "Growth"];
+  var INPUTS = [
+    { id: "space", label: "Space and facilities", hint: "Physical or online space, labs, equipment." }
+  ];
+  var FUND_STATUS = [
+    { v: "committed", label: "Continues", short: "Committed for next year", cls: "isd-fs-c" },
+    { v: "bid", label: "Must bid again", short: "Must be won again", cls: "isd-fs-b" },
+    { v: "oneoff", label: "Ends (one-off)", short: "One-off, ending", cls: "isd-fs-o" }
+  ];
+  var MAX_FUNDS = 10;
+  var STAFF_TIME = [{ v: "full", label: "Full-time", fte: 1 }, { v: "part", label: "Part-time", fte: 0.5 }, { v: "some", label: "Few hours", fte: 0.1 }];
+  var STAFF_STATUS = [{ v: "perm", label: "Permanent" }, { v: "fixed", label: "Fixed-term" }, { v: "grant", label: "Grant-funded" }];
+  var EXT_REL = [{ v: "formal", label: "Formal agreement" }, { v: "regular", label: "Regular, informal" }, { v: "adhoc", label: "Occasional, as needed" }];
+  var MAX_ROWS = 8;
+  var PROB = [
+    { v: "0", label: "Not a problem for us" }, { v: "1", label: "Yes, a minor problem" },
+    { v: "2", label: "Yes, a moderate problem" }, { v: "3", label: "Yes, a serious problem" }, { v: "4", label: "Yes, a critical problem" }
+  ];
+  var FIX = [
+    { v: "1", label: "Easy to fix" },
+    { v: "2", label: "Moderate to fix" },
+    { v: "3", label: "Hard to fix" }
+  ];
+  var GAPS = [
+    { id: "g1", group: "Organisation", label: "No agreed mission or measures of success" },
+    { id: "g2", group: "Organisation", label: "Funding is not secure beyond the next 12 months" },
+    { id: "g3", group: "Organisation", label: "Not enough good mentors and experts" },
+    { id: "g4", group: "Organisation", label: "We do not track startups after they leave" },
+    { id: "g5", group: "Organisation", label: "The team is too stretched to grow without losing quality" },
+    { id: "g6", group: "Founder support", label: "We struggle to select genuinely committed founders" },
+    { id: "g7", group: "Founder support", label: "Not enough one-to-one time for each startup" },
+    { id: "g8", group: "Founder support", label: "Little access to seed money or prototyping resources" },
+    { id: "g9", group: "Founder support", label: "No support or funding route after the programme ends" },
+    { id: "g10", group: "Founder support", label: "Too little real contact with customers and industry during the programme" },
+    { id: "c1", group: "Your own", label: "", custom: true },
+    { id: "c2", group: "Your own", label: "", custom: true }
+  ];
+  var TOTAL_DAYS = 7;
+
+  /* ---- State ---- */
+  var state = { done: {}, v: {} };
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(ISD_CONFIG.storageKey);
+      if (raw) { var s = JSON.parse(raw); if (s && s.v) state = s; if (!state.done) state.done = {}; }
+    } catch (e) {}
+  }
+  var saveTimer = null;
+  function save() {
+    try { window.localStorage.setItem(ISD_CONFIG.storageKey, JSON.stringify(state)); flash("Saved"); }
+    catch (e) { flash("This browser is not saving your answers. Keep this page open, or use Save as PDF on day 7."); }
+  }
+  function flash(msg) {
+    var el = document.getElementById("isd-saved");
+    el.textContent = msg;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { el.textContent = ""; }, 2000);
+  }
+  function get(k, d) { return state.v[k] === undefined ? d : state.v[k]; }
+  function set(k, val) { state.v[k] = val; save(); refresh(); }
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) for (var a in attrs) { if (a === "class") e.className = attrs[a]; else e.setAttribute(a, attrs[a]); }
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  /* ---- Generic bindings for elements with data-key ---- */
+  function bind(node) {
+    if (node.isdBound) return;
+    node.isdBound = true;
+    var k = node.getAttribute("data-key");
+    if (node.type === "checkbox") {
+      node.checked = !!get(k, false);
+      node.addEventListener("change", function () { set(k, node.checked); });
+    } else {
+      node.value = get(k, "");
+      if (node.tagName === "SELECT" && node.selectedIndex < 0) node.selectedIndex = 0;
+      var evt = node.tagName === "SELECT" ? "change" : "input";
+      node.addEventListener(evt, function () { set(k, node.value); });
+    }
+  }
+
+  function rangeField(parent, key, def, lowText, highText) {
+    var wrap = el("div");
+    var row = el("div", { class: "isd-range" });
+    var input = el("input", { type: "range", min: "1", max: "5", step: "1", "aria-label": key });
+    var out = el("output");
+    input.value = get(key, def);
+    out.textContent = input.value;
+    input.addEventListener("input", function () { out.textContent = input.value; state.v[key] = parseInt(input.value, 10); save(); refresh(); });
+    row.appendChild(input); row.appendChild(out);
+    var scale = el("div", { class: "isd-scale" });
+    scale.appendChild(el("span", null, lowText)); scale.appendChild(el("span", null, highText));
+    wrap.appendChild(row); wrap.appendChild(scale);
+    parent.appendChild(wrap);
+    return input;
+  }
+
+  /* ---- Build day content ---- */
+  function build() {
+    // Day 1
+    var lim = document.getElementById("isd-limits");
+    LIMITS.forEach(function (L) {
+      var c = el("div", { class: "isd-card" });
+      c.appendChild(el("h4", null, "Weakness: " + L.label));
+      c.appendChild(el("p", { class: "isd-note", style: "margin-bottom:4px" }, L.text));
+      var tq = el("p", { class: "isd-note" });
+      tq.appendChild(el("strong", null, "A quick test: "));
+      tq.appendChild(document.createTextNode(L.test));
+      c.appendChild(tq);
+      var r = rangeField(c, "lim_" + L.id, 3, "1 An area of weakness for us", "5 We have this covered");
+      r.setAttribute("aria-label", L.label + " score");
+      lim.appendChild(c);
+    });
+    // Day 2
+    var st = document.getElementById("isd-stages");
+    STAGES.forEach(function (s, i) {
+      var row = el("div", { class: "isd-stagerow" });
+      row.appendChild(el("label", { for: "isd-sn" + i }, (i + 1) + ". " + s));
+      row.appendChild(el("input", { type: "text", id: "isd-sn" + i, inputmode: "numeric", pattern: "[0-9]*", placeholder: "0", "data-key": "stagen_" + i }));
+      st.appendChild(row);
+    });
+    // Day 3
+    var ms = document.getElementById("isd-milestones");
+    for (var m = 1; m <= 5; m++) {
+      var lab = el("label", { class: "isd-label", for: "isd-ms" + m }, "Milestone " + m);
+      var inp = el("input", { type: "text", id: "isd-ms" + m, "data-key": "ms" + m });
+      if (m === 1) inp.setAttribute("placeholder", "e.g. 20 customer interviews completed");
+      ms.appendChild(lab); ms.appendChild(inp);
+    }
+    // Day 4
+    renderFundRows();
+    document.getElementById("isd-addfund").addEventListener("click", function () {
+      var n = Math.min(MAX_FUNDS, parseInt(get("fundRows", 4), 10) + 1);
+      state.v.fundRows = n; save(); renderFundRows(); refresh();
+    });
+    renderStaffRows(); renderExtRows();
+    document.getElementById("isd-addstaff").addEventListener("click", function () {
+      state.v.staffRows = Math.min(MAX_ROWS, parseInt(get("staffRows", 3), 10) + 1); save(); renderStaffRows(); refresh();
+    });
+    document.getElementById("isd-addext").addEventListener("click", function () {
+      state.v.extRows = Math.min(MAX_ROWS, parseInt(get("extRows", 3), 10) + 1); save(); renderExtRows(); refresh();
+    });
+    var ip = document.getElementById("isd-inputs");
+    INPUTS.forEach(function (I) {
+      var c = el("div", { class: "isd-card" });
+      c.appendChild(el("h4", null, I.label));
+      c.appendChild(el("p", { class: "isd-note" }, I.hint));
+      var ta = el("textarea", { "data-key": "in_" + I.id, "aria-label": I.label });
+      c.appendChild(ta);
+      c.appendChild(el("p", { class: "isd-small", style: "margin:12px 0 4px" }, "How secure is this for the next year?"));
+      var r = rangeField(c, "insec_" + I.id, 3, "1 Very shaky", "5 Rock solid");
+      r.setAttribute("aria-label", I.label + " security");
+      ip.appendChild(c);
+    });
+    // Day 5
+    function measureRows(parentId, prefix, n, examples) {
+      var p = document.getElementById(parentId);
+      for (var i = 1; i <= n; i++) {
+        var c = el("div", { class: "isd-card" });
+        var t = el("input", { type: "text", "data-key": prefix + i, "aria-label": prefix + " " + i });
+        if (examples[i - 1]) t.setAttribute("placeholder", examples[i - 1]);
+        c.appendChild(t);
+        var s = el("select", { "data-key": prefix + i + "_track", "aria-label": "Do you track this today?", style: "margin-top:8px" });
+        ["Do we track this today?", "Yes, reliably", "Partly", "No"].forEach(function (o, j) {
+          var opt = el("option", { value: j === 0 ? "" : o }, o); s.appendChild(opt);
+        });
+        c.appendChild(s);
+        p.appendChild(c);
+      }
+    }
+    measureRows("isd-outputs", "out", 3, ["e.g. startups supported per year", "e.g. mentoring hours delivered", "e.g. customer interviews completed"]);
+    measureRows("isd-impacts", "imp", 2, ["e.g. companies still trading after 3 years", "e.g. investment raised by alumni"]);
+    // Day 6
+    var gp = document.getElementById("isd-gaps");
+    var lastGroup = "";
+    GAPS.forEach(function (G) {
+      if (G.group !== lastGroup) { gp.appendChild(el("h3", null, G.group)); lastGroup = G.group; }
+      var c = el("div", { class: "isd-card" });
+      if (G.custom) {
+        c.appendChild(el("input", { type: "text", "data-key": "gl_" + G.id, placeholder: "Add a problem of your own", "aria-label": "Your own problem" }));
+      } else {
+        c.appendChild(el("h4", null, G.label));
+      }
+      var ps = el("select", { "data-key": "prob_" + G.id, "aria-label": "Is this a problem for us?" + (G.label ? " " + G.label : ""), style: "margin-top:8px" });
+      ps.appendChild(el("option", { value: "" }, "Is this a problem for us?"));
+      PROB.forEach(function (o) { ps.appendChild(el("option", { value: o.v }, o.label)); });
+      var fs = el("select", { "data-key": "fix_" + G.id, "aria-label": "How hard to fix?" + (G.label ? " " + G.label : ""), style: "margin-top:8px" });
+      fs.appendChild(el("option", { value: "" }, "How hard would it be to fix?"));
+      FIX.forEach(function (o) { fs.appendChild(el("option", { value: o.v }, o.label)); });
+      (function (ps, fs) {
+        function sync() { fs.style.display = (ps.value && ps.value !== "0") ? "" : "none"; }
+        ps.addEventListener("change", sync); setTimeout(sync, 0);
+      })(ps, fs);
+      var row = el("div");
+      row.appendChild(ps); row.appendChild(fs);
+      c.appendChild(row);
+      gp.appendChild(c);
+    });
+
+    Array.prototype.forEach.call(app.querySelectorAll("[data-key]"), bind);
+
+    document.getElementById("isd-print").addEventListener("click", function () { window.print(); });
+    document.getElementById("isd-email").addEventListener("click", shareSummary);
+    document.getElementById("isd-share").addEventListener("click", function () {
+      var text = "Hi Simon, here is my dashboard from the 7-day incubator strategy course. I would welcome your feedback.\n\n" + summaryText();
+      if (text.length > 3500) text = text.slice(0, 3500) + "\n...";
+      window.open("https://wa.me/" + ISD_CONFIG.feedbackWhatsApp + "?text=" + encodeURIComponent(text), "_blank");
+    });
+    document.getElementById("isd-reset").addEventListener("click", function () {
+      if (window.confirm("Clear all your answers on this device? This cannot be undone.")) {
+        state = { done: {}, v: {} };
+        try { window.localStorage.removeItem(ISD_CONFIG.storageKey); } catch (e) {}
+        window.location.reload();
+      }
+    });
+    document.getElementById("isd-offer-price").textContent = ISD_CONFIG.priceText;
+    document.getElementById("isd-offer-standard").textContent = ISD_CONFIG.standardPriceText;
+    document.getElementById("isd-offer-special").textContent = ISD_CONFIG.specialPriceText;
+    document.getElementById("isd-offer-link").setAttribute("href", ISD_CONFIG.module1Url);
+  }
+
+  /* ---- Derived results ---- */
+  function limitScores() {
+    return LIMITS.map(function (L) { return { label: L.label, short: L.short, score: parseInt(get("lim_" + L.id, 3), 10) }; });
+  }
+  function gapLabel(G) { return G.custom ? (get("gl_" + G.id, "") || "").trim() : G.label; }
+  function rankedGaps() {
+    var out = [];
+    GAPS.forEach(function (G) {
+      var sev = parseInt(get("prob_" + G.id, ""), 10), eff = parseInt(get("fix_" + G.id, ""), 10), lab = gapLabel(G);
+      if (!lab || !sev || !eff) return;
+      var tier, cls;
+      if (sev >= 3 && eff === 1) { tier = "Quick win"; cls = "isd-quick"; }
+      else if (sev >= 3) { tier = "Bigger bet"; cls = "isd-big"; }
+      else if (eff === 1) { tier = "Easy tidy-up"; cls = "isd-tidy"; }
+      else { tier = "Park it"; cls = ""; }
+      out.push({ id: G.id, label: lab, sev: sev, eff: eff, score: sev * (4 - eff), tier: tier, cls: cls });
+    });
+    out.sort(function (a, b) { return b.score - a.score || b.sev - a.sev; });
+    return out;
+  }
+
+  function renderBars(parent, scores) {
+    var box = el("div", { class: "isd-bars" });
+    scores.forEach(function (s) {
+      var r = el("div", { class: "isd-barrow" });
+      r.appendChild(el("span", null, s.short));
+      var t = el("div", { class: "isd-track" });
+      var i = el("i", { class: s.score >= 4 ? "isd-ok" : "" });
+      i.style.width = (s.score / 5 * 100) + "%";
+      t.appendChild(i); r.appendChild(t);
+      r.appendChild(el("b", null, String(s.score)));
+      box.appendChild(r);
+    });
+    parent.appendChild(box);
+  }
+  function stat(parent, big, small) {
+    var s = el("div", { class: "isd-stat" });
+    s.appendChild(el("strong", null, big)); s.appendChild(el("span", null, small));
+    parent.appendChild(s);
+  }
+  function benchStats(parent) {
+    var sc = limitScores();
+    var avg = sc.reduce(function (a, b) { return a + b.score; }, 0) / sc.length;
+    var weakest = sc.slice().sort(function (a, b) { return a.score - b.score; })[0];
+    var atRisk = sc.filter(function (s) { return s.score <= 2; }).length;
+    stat(parent, avg.toFixed(1), "average out of 5");
+    stat(parent, String(atRisk), atRisk === 1 ? "area at real risk" : "areas at real risk");
+    var w = el("div", { class: "isd-stat", style: "grid-column:span 2" });
+    w.appendChild(el("span", null, "Weakest area"));
+    var ws = el("strong", { style: "font-size:22px" }, weakest.label); w.insertBefore(ws, w.firstChild);
+    parent.appendChild(w);
+  }
+
+  /* ---- People: paid staff and external ---- */
+  function optSelect(key, label, placeholder, opts) {
+    var s = el("select", { "data-key": key, "aria-label": label });
+    s.appendChild(el("option", { value: "" }, placeholder));
+    opts.forEach(function (o) { s.appendChild(el("option", { value: o.v }, o.label)); });
+    return s;
+  }
+  function renderStaffRows() {
+    var box = document.getElementById("isd-staff"); box.innerHTML = "";
+    var n = parseInt(get("staffRows", 3), 10);
+    for (var i = 0; i < n; i++) {
+      var c = el("div", { class: "isd-card" });
+      var name = el("input", { type: "text", "data-key": "staff_role_" + i, "aria-label": "Paid role " + (i + 1), placeholder: i === 0 ? "e.g. Incubator manager" : "Role " + (i + 1) });
+      var row = el("div", { class: "isd-row2", style: "margin-top:8px" });
+      var t = optSelect("staff_time_" + i, "Time on the incubator", "Time?", STAFF_TIME);
+      var st = optSelect("staff_status_" + i, "Type of post", "Post type?", STAFF_STATUS);
+      row.appendChild(t); row.appendChild(st);
+      c.appendChild(name); c.appendChild(row); box.appendChild(c);
+      [name, t, st].forEach(bind);
+    }
+    document.getElementById("isd-addstaff").style.display = n >= MAX_ROWS ? "none" : "";
+  }
+  function renderExtRows() {
+    var box = document.getElementById("isd-ext"); box.innerHTML = "";
+    var n = parseInt(get("extRows", 3), 10);
+    for (var i = 0; i < n; i++) {
+      var c = el("div", { class: "isd-card" });
+      var name = el("input", { type: "text", "data-key": "ext_name_" + i, "aria-label": "External group " + (i + 1), placeholder: i === 0 ? "e.g. Volunteer mentors" : "Group or partner " + (i + 1) });
+      var row = el("div", { class: "isd-row2", style: "margin-top:8px;grid-template-columns:1fr 1.7fr" });
+      var num = el("input", { type: "text", inputmode: "numeric", "data-key": "ext_num_" + i, "aria-label": "How many people", placeholder: "How many" });
+      var rel = optSelect("ext_rel_" + i, "Relationship", "Relationship?", EXT_REL);
+      row.appendChild(num); row.appendChild(rel);
+      c.appendChild(name); c.appendChild(row); box.appendChild(c);
+      [name, num, rel].forEach(bind);
+    }
+    document.getElementById("isd-addext").style.display = n >= MAX_ROWS ? "none" : "";
+  }
+  function staffSummary() {
+    var n = parseInt(get("staffRows", 3), 10), rows = [];
+    for (var i = 0; i < n; i++) {
+      var role = (get("staff_role_" + i, "") || "").trim(), t = get("staff_time_" + i, ""), st = get("staff_status_" + i, "");
+      if (!role && !t && !st) continue;
+      var tt = STAFF_TIME.filter(function (x) { return x.v === t; })[0];
+      rows.push({ role: role || "Unnamed role", time: tt ? tt.label : "time not stated", fte: tt ? tt.fte : 0, status: st });
+    }
+    var fte = rows.reduce(function (a, r) { return a + r.fte; }, 0);
+    var perm = rows.filter(function (r) { return r.status === "perm"; }).length;
+    var atRisk = rows.filter(function (r) { return r.status === "fixed" || r.status === "grant"; }).length;
+    return { rows: rows, fte: Math.round(fte * 10) / 10, perm: perm, atRisk: atRisk };
+  }
+  function extSummary() {
+    var n = parseInt(get("extRows", 3), 10), rows = [], total = 0, formal = 0;
+    for (var i = 0; i < n; i++) {
+      var name = (get("ext_name_" + i, "") || "").trim();
+      var num = parseInt(String(get("ext_num_" + i, "") || "").replace(/[^0-9]/g, ""), 10) || 0;
+      var rel = get("ext_rel_" + i, "");
+      if (!name && !num) continue;
+      var rl = EXT_REL.filter(function (x) { return x.v === rel; })[0];
+      rows.push({ name: name || "Unnamed group", num: num, rel: rl ? rl.label : "relationship not stated" });
+      total += num; if (rel === "formal") formal += num;
+    }
+    return { rows: rows, total: total, formal: formal, formalPct: total > 0 ? Math.round(formal / total * 100) : 0 };
+  }
+  function staffSentence(f) {
+    if (!f.rows.length) return "";
+    return f.rows.length + (f.rows.length === 1 ? " paid role" : " paid roles") + ", about " + f.fte + " full-time equivalent. " + f.perm + " permanent; " + f.atRisk + " on fixed-term or grant funding.";
+  }
+  function extSentence(x) {
+    if (!x.rows.length) return "";
+    return "About " + x.total + " external people across " + x.rows.length + (x.rows.length === 1 ? " group" : " groups") + "; " + x.formalPct + "% of them under a formal agreement.";
+  }
+  function renderPeopleResults() {
+    var sr = document.getElementById("isd-staffresult"); sr.innerHTML = "";
+    var f = staffSummary();
+    if (!f.rows.length) sr.appendChild(el("p", { class: "isd-empty isd-small", style: "margin:0" }, "Add your paid roles to see how secure your team is."));
+    else {
+      var st = el("div", { class: "isd-stats", style: "margin-bottom:0" });
+      stat(st, String(f.fte), "full-time equivalent");
+      stat(st, f.perm + " of " + f.rows.length, "roles are permanent");
+      sr.appendChild(st);
+      if (f.atRisk) sr.appendChild(el("p", { class: "isd-small", style: "margin:12px 0 0" }, f.atRisk + (f.atRisk === 1 ? " role depends" : " roles depend") + " on a fixed-term contract or grant funding that could end."));
+    }
+    var xr = document.getElementById("isd-extresult"); xr.innerHTML = "";
+    var x = extSummary();
+    if (!x.rows.length) xr.appendChild(el("p", { class: "isd-empty isd-small", style: "margin:0" }, "Add your mentors, experts and partners to see how dependable that support is."));
+    else {
+      var st2 = el("div", { class: "isd-stats", style: "margin-bottom:0" });
+      stat(st2, String(x.total), "external people involved");
+      stat(st2, x.formalPct + "%", "under a formal agreement");
+      xr.appendChild(st2);
+    }
+  }
+
+  /* ---- Funding streams ---- */
+  function renderFundRows() {
+    var box = document.getElementById("isd-funds");
+    box.innerHTML = "";
+    var n = parseInt(get("fundRows", 4), 10);
+    for (var i = 0; i < n; i++) {
+      var c = el("div", { class: "isd-card" });
+      var name = el("input", { type: "text", "data-key": "fund_name_" + i, "aria-label": "Funding stream " + (i + 1) + " name", placeholder: i === 0 ? "e.g. University core budget" : "Funding stream " + (i + 1) });
+      c.appendChild(name);
+      var row = el("div", { class: "isd-row2", style: "margin-top:8px;grid-template-columns:1fr 1.7fr" });
+      var amt = el("input", { type: "text", inputmode: "numeric", "data-key": "fund_amt_" + i, "aria-label": "Rough yearly amount", placeholder: "Amount" });
+      var st = el("select", { "data-key": "fund_status_" + i, "aria-label": "What happens to it next year?" });
+      st.appendChild(el("option", { value: "" }, "Next year?"));
+      FUND_STATUS.forEach(function (f) { st.appendChild(el("option", { value: f.v }, f.label)); });
+      row.appendChild(amt); row.appendChild(st);
+      c.appendChild(row);
+      box.appendChild(c);
+      [name, amt, st].forEach(bind);
+    }
+    document.getElementById("isd-addfund").style.display = n >= MAX_FUNDS ? "none" : "";
+  }
+  function fundSummary() {
+    var n = parseInt(get("fundRows", 4), 10), rows = [], total = 0;
+    for (var i = 0; i < n; i++) {
+      var name = (get("fund_name_" + i, "") || "").trim();
+      var amt = parseFloat(String(get("fund_amt_" + i, "") || "").replace(/[^0-9.]/g, "")) || 0;
+      if (!name && !amt) continue;
+      var stv = get("fund_status_" + i, "");
+      var fsx = FUND_STATUS.filter(function (f) { return f.v === stv; })[0];
+      rows.push({ name: name || "Unnamed source", amt: amt, status: stv || "unknown", statusLabel: fsx ? fsx.label : "Not stated" });
+      total += amt;
+    }
+    var by = { committed: 0, bid: 0, oneoff: 0, unknown: 0 };
+    rows.forEach(function (r) { by[r.status] += r.amt; r.pct = total > 0 ? Math.round(r.amt / total * 100) : 0; });
+    var pct = {};
+    for (var k in by) pct[k] = total > 0 ? Math.round(by[k] / total * 100) : 0;
+    var largest = rows.slice().sort(function (a, b) { return b.amt - a.amt; })[0] || null;
+    return { rows: rows, total: total, pct: pct, largest: largest, largestPct: largest && total > 0 ? Math.round(largest.amt / total * 100) : 0 };
+  }
+  function renderFundResult(parent) {
+    var f = fundSummary();
+    if (f.total <= 0) { parent.appendChild(el("p", { class: "isd-empty isd-small", style: "margin:0" }, "Add your funding streams and rough amounts to see how secure your funding is.")); return; }
+    parent.appendChild(el("div", { class: "isd-kicker", style: "color:var(--m-steel)" }, "Your funding for next year"));
+    var bar = el("div", { class: "isd-stack", role: "img", "aria-label": "Committed " + f.pct.committed + "%, must be won again " + f.pct.bid + "%, one-off " + f.pct.oneoff + "%, not stated " + f.pct.unknown + "%" });
+    [["committed", "isd-fs-c"], ["bid", "isd-fs-b"], ["oneoff", "isd-fs-o"], ["unknown", "isd-fs-u"]].forEach(function (x) {
+      if (!f.pct[x[0]]) return;
+      var seg = el("i", { class: x[1] }); seg.style.width = f.pct[x[0]] + "%"; bar.appendChild(seg);
+    });
+    parent.appendChild(bar);
+    var leg = el("div", { class: "isd-legend" });
+    FUND_STATUS.concat([{ v: "unknown", short: "Not stated yet", cls: "isd-fs-u" }]).forEach(function (s) {
+      if (s.v === "unknown" && !f.pct.unknown) return;
+      var item = el("span"); item.appendChild(el("i", { class: s.cls })); item.appendChild(document.createTextNode(s.short + ": " + f.pct[s.v] + "%"));
+      leg.appendChild(item);
+    });
+    parent.appendChild(leg);
+    var msg = "Your largest single source is " + f.largest.name + ", at " + f.largestPct + "% of the total.";
+    if (f.largestPct > 50) msg += " More than half of your funding depends on it.";
+    parent.appendChild(el("p", { class: "isd-small", style: "margin:12px 0 0" }, msg));
+  }
+
+  /* ---- Stage volumes ---- */
+  function stageCounts() {
+    return STAGES.map(function (s, i) {
+      var raw = String(get("stagen_" + i, "") || "").replace(/[^0-9]/g, "");
+      return raw === "" ? null : parseInt(raw, 10);
+    });
+  }
+  function unitWord() { return get("countUnit", "founders") === "ventures" ? "ventures" : "founders"; }
+  function stageShape() {
+    var c = stageCounts(), max = -1, idx = -1;
+    c.forEach(function (v, i) { if (v !== null && v > max) { max = v; idx = i; } });
+    return { counts: c, max: max, top: idx, any: c.some(function (v) { return v !== null; }) };
+  }
+  function renderStageChart(parent) {
+    var sh = stageShape();
+    if (!sh.any) { parent.appendChild(el("p", { class: "isd-empty isd-small", style: "margin:0" }, "Add your numbers to see the shape of your incubator.")); return; }
+    parent.appendChild(el("div", { class: "isd-kicker", style: "color:var(--m-steel)" }, "Number of " + unitWord() + " per stage, last year"));
+    var chart = el("div", { class: "isd-cols", role: "img", "aria-label": STAGES.map(function (s, i) { return s + ": " + (sh.counts[i] === null ? "not given" : sh.counts[i]); }).join("; ") });
+    STAGES.forEach(function (s, i) {
+      var v = sh.counts[i];
+      var col = el("div", { class: "isd-col" });
+      col.appendChild(el("b", null, v === null ? "-" : String(v)));
+      var bar = el("i", { class: i === sh.top ? "isd-top" : "" });
+      bar.style.height = (sh.max > 0 && v ? Math.max(4, v / sh.max * 100) : 0) + "%";
+      col.appendChild(bar);
+      chart.appendChild(col);
+    });
+    parent.appendChild(chart);
+    var labels = el("div", { class: "isd-collabels", "aria-hidden": "true" });
+    STAGE_SHORT.forEach(function (s) { labels.appendChild(el("span", null, s)); });
+    parent.appendChild(labels);
+    if (sh.max > 0) {
+      var p = el("p", { class: "isd-small", style: "margin:12px 0 0" }, "Most of your " + unitWord() + " last year were at: " + STAGES[sh.top].toLowerCase() + ".");
+      parent.appendChild(p);
+    }
+    var none = STAGES.filter(function (s, i) { return sh.counts[i] === 0; });
+    if (none.length) {
+      var q = el("p", { class: "isd-small", style: "margin:4px 0 0" }, "Stages you do not support at the moment: " + none.join("; ").toLowerCase() + ".");
+      parent.appendChild(q);
+    }
+  }
+
+  function refresh() {
+    renderPeopleResults();
+    var fr = document.getElementById("isd-fundresult");
+    fr.innerHTML = "";
+    renderFundResult(fr);
+    var sc = document.getElementById("isd-stagechart");
+    sc.innerHTML = "";
+    renderStageChart(sc);
+    // Day 1 live stats
+    var d1 = document.getElementById("isd-d1-stats");
+    d1.innerHTML = "";
+    benchStats(d1);
+
+    // Day 6 ranking and choices
+    var ranked = rankedGaps();
+    var rank = document.getElementById("isd-rank");
+    rank.innerHTML = "";
+    if (!ranked.length) rank.appendChild(el("li", { class: "isd-empty" }, "Mark at least one problem, and how hard it is to fix, to see your ranking."));
+    ranked.slice(0, 6).forEach(function (g) {
+      var li = el("li");
+      li.appendChild(el("span", null, g.label));
+      li.appendChild(el("span", { class: "isd-tag " + g.cls }, g.tier));
+      rank.appendChild(li);
+    });
+    ["quickwin", "bigbet"].forEach(function (k) {
+      var s = document.getElementById("isd-" + k);
+      var cur = get(k, "");
+      s.innerHTML = "";
+      s.appendChild(el("option", { value: "" }, ranked.length ? "Choose from your ranked problems" : "Rate some problems first"));
+      ranked.forEach(function (g) {
+        var o = el("option", { value: g.label }, g.label);
+        if (g.label === cur) o.selected = true;
+        s.appendChild(o);
+      });
+    });
+
+    renderSummary(ranked);
+    renderProgress();
+  }
+
+  /* ---- Day 7 summary ---- */
+  function textOr(v, fallback) { v = (v || "").trim(); return v ? v : fallback; }
+  function renderSummary(ranked) {
+    var root = document.getElementById("isd-summary");
+    root.innerHTML = "";
+    function block(title) { var c = el("div", { class: "isd-card" }); c.appendChild(el("h4", null, title)); root.appendChild(c); return c; }
+    function para(parent, v, empty) { var p = el("p", v ? null : { class: "isd-empty" }, v || empty); p.style.marginBottom = "0"; parent.appendChild(p); }
+
+    var m = block("Mission");
+    para(m, (get("mission", "") || "").trim(), "Not written yet (day 2).");
+
+    var b = block("Where you stand on the five weaknesses");
+    renderBars(b, limitScores());
+    var sts = el("div", { class: "isd-stats" }); benchStats(sts); b.appendChild(sts);
+
+    var sg = block("Where your founders are, and your milestones");
+    renderStageChart(sg);
+    if ((get("services", "") || "").trim()) { var sv = el("p", { class: "isd-small" }, "Main support at the busiest stages: " + get("services", "").trim()); sv.style.margin = "8px 0 0"; sg.appendChild(sv); }
+    var mss = [];
+    for (var i = 1; i <= 5; i++) { var v = (get("ms" + i, "") || "").trim(); if (v) mss.push(i + ". " + v); }
+    var mp = el("p", mss.length ? null : { class: "isd-empty" }, mss.length ? "Milestones:\n" + mss.join("\n") : "No milestones yet (day 3).");
+    mp.style.margin = "8px 0 0"; sg.appendChild(mp);
+    if (get("movement", "")) { var mv = el("p", { class: "isd-small" }, "Startups move on: " + get("movement", "")); mv.style.margin = "8px 0 0"; sg.appendChild(mv); }
+
+    root.appendChild(el("h3", null, "Your logic model"));
+    root.appendChild(el("p", { class: "isd-small" }, "What you put in, what you produce with it, and the lasting change that results."));
+    var flow = el("div", { class: "isd-flow" }); root.appendChild(flow);
+    function arrow() {
+      var a = el("div", { class: "isd-flowarrow", "aria-hidden": "true" });
+      a.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+      return a;
+    }
+    function column(title, sub, cls) {
+      var col = el("div", { class: "isd-flowcol " + cls });
+      var h = el("div", { class: "isd-flowhead" }); h.appendChild(el("strong", null, title)); h.appendChild(el("span", null, sub));
+      col.appendChild(h); flow.appendChild(col); return col;
+    }
+    function chip(col, title, detail, badge, badgeCls) {
+      var c = el("div", { class: "isd-chip" });
+      var top = el("div", { class: "isd-chiptop" }); top.appendChild(el("b", null, title));
+      if (badge) top.appendChild(el("span", { class: "isd-tag " + (badgeCls || "") }, badge));
+      c.appendChild(top);
+      if (detail) c.appendChild(el("p", null, detail));
+      col.appendChild(c); return c;
+    }
+    // Inputs
+    var ci = column("Inputs", "what you put in", "isd-flow-in");
+    var fsum = fundSummary();
+    var fc = chip(ci, "Funding", fsum.total > 0 ? fsum.pct.committed + "% committed for next year; largest source " + fsum.largestPct + "% of the total" : "Not described yet (day 4)", fsum.total > 0 ? (fsum.pct.committed >= 60 ? "Secure" : fsum.pct.committed >= 30 ? "Mixed" : "At risk") : "", fsum.total > 0 ? (fsum.pct.committed >= 60 ? "isd-ok-tag" : fsum.pct.committed >= 30 ? "isd-tidy" : "isd-quick") : "");
+    if (fsum.total > 0) {
+      var mini = el("div", { class: "isd-stack isd-stack-sm", "aria-hidden": "true" });
+      [["committed", "isd-fs-c"], ["bid", "isd-fs-b"], ["oneoff", "isd-fs-o"], ["unknown", "isd-fs-u"]].forEach(function (x) { if (!fsum.pct[x[0]]) return; var seg = el("i", { class: x[1] }); seg.style.width = fsum.pct[x[0]] + "%"; mini.appendChild(seg); });
+      fc.appendChild(mini);
+    }
+    INPUTS.forEach(function (I) {
+      var sec = parseInt(get("insec_" + I.id, 3), 10), v = (get("in_" + I.id, "") || "").trim();
+      chip(ci, I.label, v || "Not described yet (day 4)", sec + "/5 secure", sec >= 4 ? "isd-ok-tag" : sec >= 3 ? "isd-tidy" : "isd-quick");
+    });
+    var sf = staffSummary();
+    chip(ci, "Paid staff", sf.rows.length ? "About " + sf.fte + " full-time equivalent; " + sf.perm + " of " + sf.rows.length + " roles permanent" : "Not described yet (day 4)", sf.rows.length ? (sf.atRisk ? sf.atRisk + " at risk" : "Secure") : "", sf.atRisk ? "isd-quick" : "isd-ok-tag");
+    var xf = extSummary();
+    chip(ci, "Mentors, experts, partners", xf.rows.length ? "About " + xf.total + " people; " + xf.formalPct + "% under a formal agreement" : "Not described yet (day 4)", xf.rows.length ? xf.formalPct + "% formal" : "", xf.formalPct >= 50 ? "isd-ok-tag" : "isd-tidy");
+    flow.appendChild(arrow());
+    // Outputs and impact
+    var tracked = 0, measured = 0;
+    function measCol(title, sub, prefix, n, cls, day) {
+      var col = column(title, sub, cls), any = false;
+      for (var i = 1; i <= n; i++) {
+        var v = (get(prefix + i, "") || "").trim(); if (!v) continue; any = true; measured++;
+        var tr = get(prefix + i + "_track", "");
+        if (tr === "Yes, reliably") tracked++;
+        var badge = tr === "Yes, reliably" ? "Tracked" : tr === "Partly" ? "Partly tracked" : tr === "No" ? "Not tracked" : "Tracking?";
+        var cls2 = tr === "Yes, reliably" ? "isd-ok-tag" : tr === "Partly" ? "isd-tidy" : tr === "No" ? "isd-quick" : "";
+        chip(col, v, "", badge, cls2);
+      }
+      if (!any) chip(col, "Nothing yet", "Add these on day " + day + ".", "", "");
+    }
+    measCol("Outputs", "what you produce, within 12 months", "out", 3, "isd-flow-out", 5);
+    flow.appendChild(arrow());
+    measCol("Impact", "the lasting change, 3 to 5 years", "imp", 2, "isd-flow-imp", 5);
+    if (measured) root.appendChild(el("p", { class: "isd-small", style: "margin-top:12px" }, "You reliably track " + tracked + " of the " + measured + " measures you named."));
+
+    // Priorities matrix
+    root.appendChild(el("h3", null, "What to fix first"));
+    if (!ranked.length) { var pr = el("div", { class: "isd-card" }); root.appendChild(pr); para(pr, "", "No problems rated yet (day 6)."); }
+    else {
+      root.appendChild(el("div", { class: "isd-mxaxis", "aria-hidden": "true" }, ""));
+      var ax = root.lastChild; ax.appendChild(el("span", null, "Easy to fix")); ax.appendChild(el("span", null, "Harder to fix"));
+      var mx = el("div", { class: "isd-matrix" }); root.appendChild(mx);
+      var quads = [
+        { tier: "Quick win", title: "Quick wins", sub: "Serious, and easy to fix", cls: "isd-q-quick", tag: "isd-quick" },
+        { tier: "Bigger bet", title: "Bigger bets", sub: "Serious, and harder to fix", cls: "isd-q-big", tag: "isd-big" },
+        { tier: "Easy tidy-up", title: "Easy tidy-ups", sub: "Less serious, easy to fix", cls: "isd-q-tidy", tag: "isd-tidy" },
+        { tier: "Park it", title: "Park it", sub: "Less serious, harder to fix", cls: "isd-q-park", tag: "" }
+      ];
+      var qw = get("quickwin", ""), bb = get("bigbet", "");
+      quads.forEach(function (q) {
+        var box = el("div", { class: "isd-quad " + q.cls });
+        var hd = el("div", { class: "isd-quadhead" }); hd.appendChild(el("span", { class: "isd-tag " + q.tag }, q.title)); hd.appendChild(el("small", null, q.sub));
+        box.appendChild(hd);
+        var items = ranked.filter(function (g) { return g.tier === q.tier; });
+        if (!items.length) box.appendChild(el("p", { class: "isd-empty isd-small", style: "margin:0" }, "None"));
+        items.forEach(function (g) {
+          var picked = g.label === qw ? "Your quick win" : g.label === bb ? "Your bigger bet" : "";
+          var it = el("div", { class: "isd-qitem" + (picked ? " is-picked" : "") });
+          it.appendChild(el("span", null, g.label));
+          if (picked) it.appendChild(el("b", null, picked));
+          box.appendChild(it);
+        });
+        mx.appendChild(box);
+      });
+    }
+    var next = (get("oneThing", "") || "").trim();
+    if (next) {
+      var nb = el("div", { class: "isd-next" });
+      nb.appendChild(el("div", { class: "isd-kicker" }, "In the next 30 days"));
+      nb.appendChild(el("p", { style: "margin:0" }, next));
+      root.appendChild(nb);
+    }
+  }
+
+  function summaryText() {
+    var L = [];
+    L.push("MY INCUBATOR STRATEGY DASHBOARD", "");
+    L.push("Mission: " + textOr(get("mission", ""), "-"));
+    L.push("", "Five weaknesses (1 = real problem, 5 = covered):");
+    limitScores().forEach(function (s) { L.push("- " + s.label + ": " + s.score); });
+    var sc = stageCounts();
+    L.push("", "Number of " + unitWord() + " per stage last year:");
+    STAGES.forEach(function (s, i) { L.push("- " + s + ": " + (sc[i] === null ? "-" : sc[i] === 0 ? "0 (not supported)" : sc[i])); });
+    var mss = []; for (var i = 1; i <= 5; i++) { var v = (get("ms" + i, "") || "").trim(); if (v) mss.push(v); }
+    L.push("Milestones: " + (mss.join("; ") || "-"));
+    L.push("Startups move on: " + textOr(get("movement", ""), "-"));
+    L.push("", "Inputs:");
+    var fs = fundSummary();
+    fs.rows.forEach(function (r) { L.push("- Funding: " + r.name + " (" + r.pct + "%, " + r.statusLabel.toLowerCase() + ")"); });
+    if (fs.total > 0) L.push("  Committed for next year: " + fs.pct.committed + "%; must be won again: " + fs.pct.bid + "%; one-off: " + fs.pct.oneoff + "%");
+    INPUTS.forEach(function (I) { L.push("- " + I.label + " (" + get("insec_" + I.id, 3) + "/5 secure): " + textOr(get("in_" + I.id, ""), "-")); });
+    var sf = staffSummary(), xf = extSummary();
+    L.push("- Paid staff: " + (staffSentence(sf) || "-"));
+    sf.rows.forEach(function (r) { L.push("  " + r.role + " (" + r.time.toLowerCase() + ")"); });
+    L.push("- External people: " + (extSentence(xf) || "-"));
+    L.push("Outputs: " + [1, 2, 3].map(function (i) { return (get("out" + i, "") || "").trim(); }).filter(Boolean).join("; "));
+    L.push("Impact: " + [1, 2].map(function (i) { return (get("imp" + i, "") || "").trim(); }).filter(Boolean).join("; "));
+    L.push("", "Top priorities:");
+    rankedGaps().slice(0, 3).forEach(function (g) { L.push("- " + g.label + " (" + g.tier + ")"); });
+    L.push("Quick win: " + textOr(get("quickwin", ""), "-"));
+    L.push("Bigger bet: " + textOr(get("bigbet", ""), "-"));
+    L.push("Next 30 days: " + textOr(get("oneThing", ""), "-"));
+    return L.join("\n");
+  }
+  /* Phones: open the device's own share menu (WhatsApp, Gmail, Outlook, Notes...).
+     Computers without one: copy the summary so it can be pasted anywhere. */
+  function shareSummary() {
+    var text = summaryText();
+    if (navigator.share) {
+      navigator.share({ title: "My incubator strategy dashboard", text: text }).catch(function () {});
+      return;
+    }
+    function done() {
+      flash("Copied. Paste it into an email or a document.");
+      var b = document.getElementById("isd-email");
+      b.textContent = "Copied. Paste it into an email";
+      setTimeout(function () { b.textContent = "Share my summary"; }, 3000);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else mail("", "My incubator strategy dashboard");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  function mail(to, subject) {
+    var body = summaryText();
+    if (body.length > 1800) body = body.slice(0, 1800) + "\n...";
+    window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  /* ---- Navigation ---- */
+  var current = 1;
+  var DAY_TITLES = ["", "Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7"];
+  function renderNav() {
+    var nav = document.getElementById("isd-daynav");
+    nav.innerHTML = "";
+    for (var d = 1; d <= TOTAL_DAYS; d++) {
+      (function (day) {
+        var b = el("button", { type: "button", class: "isd-daybtn", "aria-label": DAY_TITLES[day] + (state.done[day] ? " (done)" : "") }, String(day));
+        if (state.done[day]) { b.classList.add("is-done"); b.textContent = day + " \u2713"; }
+        if (day === current) { b.classList.add("is-active"); b.setAttribute("aria-current", "step"); }
+        b.addEventListener("click", function () { show(day, true); });
+        nav.appendChild(b);
+      })(d);
+    }
+    var nx = document.getElementById("isd-daynext");
+    nx.innerHTML = "";
+    if (state.done[current]) {
+      /* Day already done: stay here and point to tomorrow's message, rather than moving on. */
+      var box = el("div", { class: "isd-donebox", role: "status" });
+      box.appendChild(el("strong", null, current < TOTAL_DAYS ? "Day " + current + " done. Well done." : "You have finished the course. Well done."));
+      box.appendChild(el("p", null, current < TOTAL_DAYS
+        ? "Day " + (current + 1) + " arrives in WhatsApp tomorrow morning. Until then, it is worth letting today's answers settle. Your answers are saved, and you can come back and change them at any time."
+        : "Save your one-page summary as a PDF above, and keep it somewhere you will see it again in 30 days."));
+      nx.appendChild(box);
+    } else {
+      var btn = el("button", { type: "button", class: "isd-btn" }, current < TOTAL_DAYS ? "Mark day " + current + " done" : "Mark the course done");
+      btn.addEventListener("click", function () {
+        state.done[current] = true; save();
+        renderNav(); renderProgress();
+      });
+      nx.appendChild(btn);
+    }
+  }
+  function renderProgress() {
+    var n = 0; for (var d = 1; d <= TOTAL_DAYS; d++) if (state.done[d]) n++;
+    document.getElementById("isd-progress-label").textContent = n + " of 7 days done";
+    document.getElementById("isd-progress-bar").style.width = (n / TOTAL_DAYS * 100) + "%";
+  }
+  function show(day, scroll) {
+    current = day;
+    Array.prototype.forEach.call(app.querySelectorAll(".isd-day"), function (s) { s.classList.remove("is-active"); });
+    document.getElementById("isd-day-" + day).classList.add("is-active");
+    renderNav();
+    if (history.replaceState) {
+      try { var u = new URL(window.location.href); u.searchParams.set("day", day); history.replaceState(null, "", u.toString()); } catch (e) {}
+    }
+    if (scroll) { var nav = app.querySelector(".isd-nav"); window.scrollTo({ top: nav.getBoundingClientRect().top + window.pageYOffset, behavior: "auto" }); }
+  }
+
+  load();
+  build();
+  refresh();
+  var start = 1;
+  try { var q = parseInt(new URL(window.location.href).searchParams.get("day"), 10); if (q >= 1 && q <= TOTAL_DAYS) start = q; } catch (e) {}
+  show(start, false);
+})();
+</script>
+
+</body>
+</html>
