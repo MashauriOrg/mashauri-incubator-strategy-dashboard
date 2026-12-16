@@ -244,7 +244,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     else {
       var code = sel.value ? String(CODES[sel.value]) : "";
       if (!code) return "";
-      if (d.slice(0, code.length) === code && d.length - code.length >= 8) out = d;  /* typed 27 82... without + */
+      /* Typed 27 82... without +: only when the number is long enough to hold a country code too.
+         National numbers have at most 10 digits here, so an Indian 9123456789 is not mistaken for +91 23456789. */
+      if (d.slice(0, code.length) === code && d.length >= 11 && d.length - code.length >= 8) out = d;
       else out = code + d.replace(/^0+/, "");                      /* typed 082...: drop the leading 0 */
     }
     return (out.length >= 8 && out.length <= 15) ? "+" + out : "";
